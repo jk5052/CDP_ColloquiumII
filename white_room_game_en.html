@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE WHITE ROOM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e4e0;
+            --accent: #f5f5f5;
+            --dim: #6b6b6b;
+            --highlight: #ffffff;
+            --card-bg: #1a1a1a;
+            --border: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Main Container */
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        .header h1 {
+            font-size: 0.75rem;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 8px;
+            color: var(--dim);
+            font-weight: 400;
+        }
+
+        /* Narrative Area */
+        .narrative {
+            font-size: 1.4rem;
+            line-height: 2;
+            font-weight: 300;
+            margin-bottom: 50px;
+            min-height: 200px;
+        }
+
+        .narrative p {
+            margin-bottom: 1.5em;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .narrative p.visible {
+            animation: textReveal 0.8s ease forwards;
+        }
+
+        .narrative .inner-voice {
+            font-style: italic;
+            color: var(--dim);
+        }
+
+        .narrative .emphasis {
+            color: var(--highlight);
+            font-weight: 400;
+        }
+
+        /* Choices */
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 40px;
+            opacity: 0;
+        }
+
+        .choices.visible {
+            animation: fadeIn 0.6s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .choice-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 20px 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: var(--highlight);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .choice-btn:hover {
+            color: var(--bg);
+            border-color: var(--highlight);
+        }
+
+        .choice-btn:hover::before {
+            width: 100%;
+        }
+
+        .choice-btn .number {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--dim);
+            margin-right: 15px;
+        }
+
+        .choice-btn:hover .number {
+            color: var(--bg);
+        }
+
+        /* Cards Inventory */
+        .inventory {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            padding: 20px 30px;
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            z-index: 100;
+        }
+
+        .inventory-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--dim);
+            letter-spacing: 3px;
+            position: absolute;
+            top: -20px;
+            left: 30px;
+        }
+
+        .card-slot {
+            width: 50px;
+            height: 70px;
+            border: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--dim);
+            transition: all 0.3s ease;
+        }
+
+        .card-slot.filled {
+            border: 1px solid var(--highlight);
+            background: var(--card-bg);
+            cursor: pointer;
+        }
+
+        .card-slot.filled:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255,255,255,0.1);
+        }
+
+        .card-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Card Obtained Animation */
+        .card-obtained {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg);
+            border: 1px solid var(--highlight);
+            padding: 60px 80px;
+            text-align: center;
+            z-index: 200;
+            animation: cardReveal 0.5s ease;
+        }
+
+        .card-obtained h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--dim);
+            margin-bottom: 20px;
+        }
+
+        .card-obtained .card-name {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: var(--highlight);
+        }
+
+        .card-obtained .card-prompt {
+            font-style: italic;
+            color: var(--dim);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 350px;
+        }
+
+        .card-obtained .continue-btn {
+            margin-top: 40px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 40px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card-obtained .continue-btn:hover {
+            background: var(--highlight);
+            color: var(--bg);
+        }
+
+        /* Text Input */
+        .text-input-container {
+            margin-top: 30px;
+        }
+
+        .text-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            color: var(--highlight);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            padding: 15px 0;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .text-input:focus {
+            border-color: var(--highlight);
+        }
+
+        .text-input::placeholder {
+            color: var(--dim);
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 15px 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--highlight);
+            color: var(--bg);
+        }
+
+        /* Card Arrangement */
+        .arrangement-container {
+            margin-top: 40px;
+        }
+
+        .arrangement-slots {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .arrange-slot {
+            width: 80px;
+            height: 110px;
+            border: 1px dashed var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .arrange-slot:hover {
+            border-color: var(--highlight);
+        }
+
+        .arrange-slot.filled {
+            border: 1px solid var(--highlight);
+            background: var(--card-bg);
+        }
+
+        .arrange-slot .slot-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--dim);
+            margin-bottom: 5px;
+        }
+
+        .arrange-slot .slot-card-name {
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .available-cards {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .available-card {
+            padding: 15px 25px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .available-card:hover {
+            border-color: var(--highlight);
+            transform: translateY(-3px);
+        }
+
+        .available-card.selected {
+            border-color: var(--highlight);
+            background: var(--card-bg);
+        }
+
+        /* Journal Section */
+        .journal-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .journal-entry {
+            margin-bottom: 40px;
+        }
+
+        .journal-entry .card-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--dim);
+            margin-bottom: 15px;
+        }
+
+        .journal-entry .prompt-text {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        /* Final Story */
+        .final-story {
+            margin-top: 80px;
+            padding: 60px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+        }
+
+        .final-story h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--dim);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .final-story .story-text {
+            font-size: 1.3rem;
+            line-height: 2.2;
+            font-style: italic;
+        }
+
+        .final-story .story-text p {
+            margin-bottom: 1.5em;
+        }
+
+        .door-message {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 1.1rem;
+            color: var(--dim);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes textReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 150;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Progress indicator */
+        .progress {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--dim);
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 40px 25px;
+            }
+            
+            .narrative {
+                font-size: 1.2rem;
+            }
+            
+            .inventory {
+                padding: 15px 20px;
+            }
+            
+            .card-slot {
+                width: 40px;
+                height: 56px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>THE WHITE ROOM</h1>
+        </div>
+
+        <div class="progress">
+            <span id="progress-text">ROOM 1</span>
+        </div>
+
+        <div class="narrative" id="narrative">
+            <!-- Dynamic content -->
+        </div>
+
+        <div class="choices hidden" id="choices">
+            <!-- Dynamic choices -->
+        </div>
+
+        <div class="text-input-container hidden" id="text-input-container">
+            <input type="text" class="text-input" id="text-input" placeholder="Type here...">
+            <button class="submit-btn" id="submit-btn">CONTINUE</button>
+        </div>
+
+        <div class="arrangement-container hidden" id="arrangement-container">
+            <!-- Card arrangement UI -->
+        </div>
+    </div>
+
+    <!-- Inventory -->
+    <div class="inventory hidden" id="inventory">
+        <span class="inventory-label">COLLECTED</span>
+        <div class="card-slot" id="slot-1">1</div>
+        <div class="card-slot" id="slot-2">2</div>
+        <div class="card-slot" id="slot-3">3</div>
+        <div class="card-slot" id="slot-4">4</div>
+    </div>
+
+    <!-- Card Obtained Modal -->
+    <div class="overlay hidden" id="overlay"></div>
+    <div class="card-obtained hidden" id="card-modal">
+        <h3>CARD OBTAINED</h3>
+        <div class="card-name" id="modal-card-name"></div>
+        <div class="card-prompt" id="modal-card-prompt"></div>
+        <button class="continue-btn" id="modal-continue">CONTINUE</button>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            currentEvent: 'opening',
+            cards: [],
+            choices: [],
+            responses: {},
+            cardOrder: [],
+            journalEntries: {}
+        };
+
+        // Card Data
+        const cardData = {
+            mirror: {
+                name: 'THE MIRROR',
+                icon: '◇',
+                prompts: {
+                    1: 'The one in the mirror asked me. I answered ____.',
+                    2: 'I shattered the mirror. What I felt was ____.',
+                    3: 'I turned away. I ran because ____.',
+                    4: 'I asked "What?" but there was no answer. In that silence, I ____.'
+                }
+            },
+            call: {
+                name: 'THE CALL',
+                icon: '○',
+                prompts: {
+                    1: 'My own voice said "You shouldn\'t be there." Hearing that, I ____.',
+                    2: 'I didn\'t answer. The unanswered call was probably from ____.',
+                    3: 'I threw the phone. The sound that won\'t stop reminds me of ____.',
+                    4: 'I hung up immediately. What I wanted to cut off was ____.'
+                }
+            },
+            writing: {
+                name: 'THE WRITING',
+                icon: '□',
+                prompts: {
+                    text: 'I am here because of ____.',
+                    2: 'I tried to erase it but it grew clearer. What I want to erase is ____.',
+                    3: 'I turned away without reading. I didn\'t want to read it because ____.',
+                    4: 'The words changed. "You already know." What I know but won\'t say is ____.'
+                }
+            },
+            drawer: {
+                name: 'THE DRAWER',
+                icon: '△',
+                prompts: {
+                    1: 'I opened "Regret." If I could read it, it would say ____.',
+                    2: 'I opened "Fear." What my younger self feared was ____.',
+                    3: 'I opened "Wish." The wish I haven\'t spoken is ____.',
+                    4: 'I opened nothing. I wasn\'t ready to face ____.'
+                }
+            }
+        };
+
+        // DOM Elements
+        const narrativeEl = document.getElementById('narrative');
+        const choicesEl = document.getElementById('choices');
+        const inventoryEl = document.getElementById('inventory');
+        const overlayEl = document.getElementById('overlay');
+        const cardModalEl = document.getElementById('card-modal');
+        const textInputContainer = document.getElementById('text-input-container');
+        const textInput = document.getElementById('text-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const arrangementContainer = document.getElementById('arrangement-container');
+
+        // Utility Functions
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function typeText(element, text, delay = 30) {
+            for (let char of text) {
+                element.textContent += char;
+                await sleep(delay);
+            }
+        }
+
+        async function showNarrative(paragraphs, isInnerVoice = false) {
+            narrativeEl.innerHTML = '';
+            for (let text of paragraphs) {
+                const p = document.createElement('p');
+                if (isInnerVoice || text.startsWith('"')) {
+                    p.classList.add('inner-voice');
+                }
+                narrativeEl.appendChild(p);
+                await sleep(300);
+                p.classList.add('visible');
+                await typeText(p, text, 25);
+                await sleep(500);
+            }
+        }
+
+        function showChoices(options) {
+            choicesEl.innerHTML = '';
+            options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.classList.add('choice-btn');
+                btn.innerHTML = `<span class="number">${index + 1}</span>${option.text}`;
+                btn.addEventListener('click', () => handleChoice(option.id, index + 1));
+                choicesEl.appendChild(btn);
+            });
+            choicesEl.classList.remove('hidden');
+            choicesEl.classList.add('visible');
+        }
+
+        function hideChoices() {
+            choicesEl.classList.add('hidden');
+            choicesEl.classList.remove('visible');
+        }
+
+        function showCard(cardId, choiceNum) {
+            const card = cardData[cardId];
+            document.getElementById('modal-card-name').textContent = card.name;
+            
+            let promptText = card.prompts[choiceNum] || card.prompts.text || card.prompts[1];
+            document.getElementById('modal-card-prompt').textContent = `"${promptText}"`;
+            
+            overlayEl.classList.remove('hidden');
+            cardModalEl.classList.remove('hidden');
+            
+            // Store card
+            gameState.cards.push({
+                id: cardId,
+                name: card.name,
+                icon: card.icon,
+                prompt: promptText,
+                choiceNum: choiceNum
+            });
+            
+            // Update inventory
+            updateInventory();
+        }
+
+        function updateInventory() {
+            inventoryEl.classList.remove('hidden');
+            gameState.cards.forEach((card, index) => {
+                const slot = document.getElementById(`slot-${index + 1}`);
+                slot.classList.add('filled');
+                slot.innerHTML = `<span class="card-icon">${card.icon}</span>`;
+                slot.title = card.name;
+            });
+        }
+
+        function hideCardModal() {
+            overlayEl.classList.add('hidden');
+            cardModalEl.classList.add('hidden');
+        }
+
+        // Event Handlers
+        document.getElementById('modal-continue').addEventListener('click', () => {
+            hideCardModal();
+            progressGame();
+        });
+
+        submitBtn.addEventListener('click', () => {
+            const value = textInput.value.trim();
+            if (value) {
+                gameState.responses[gameState.currentEvent] = value;
+                textInputContainer.classList.add('hidden');
+                textInput.value = '';
+                
+                if (gameState.currentEvent === 'writing') {
+                    showCard('writing', 'text');
+                } else {
+                    progressGame();
+                }
+            }
+        });
+
+        textInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitBtn.click();
+            }
+        });
+
+        // Game Flow
+        async function handleChoice(eventId, choiceNum) {
+            gameState.choices.push({ event: gameState.currentEvent, choice: choiceNum });
+            hideChoices();
+            
+            switch (gameState.currentEvent) {
+                case 'opening':
+                    await handleOpeningChoice(choiceNum);
+                    break;
+                case 'mirror':
+                    await handleMirrorChoice(choiceNum);
+                    break;
+                case 'call':
+                    await handleCallChoice(choiceNum);
+                    break;
+                case 'writing':
+                    await handleWritingChoice(choiceNum);
+                    break;
+                case 'drawer':
+                    await handleDrawerChoice(choiceNum);
+                    break;
+            }
+        }
+
+        async function handleOpeningChoice(choice) {
+            const responses = {
+                1: ['Nothing there.', 'An empty corner.', 'The sound stops.'],
+                2: ['Something in my hand.', 'Cold.', 'The sound stops.'],
+                3: ['I crouch down.', 'Only my heartbeat.', 'The sound stops.'],
+                4: ['The sound fades.', 'Gone.']
+            };
+            
+            await showNarrative(responses[choice]);
+            await sleep(1000);
+            
+            await showNarrative([
+                'Silence.',
+                'I turn my head—a door at the far end.',
+                'A faint light seeping through.'
+            ]);
+            
+            await sleep(1500);
+            
+            await showNarrative([
+                'I approach.',
+                'Words above the door.'
+            ]);
+            
+            await sleep(1000);
+            
+            await showNarrative([
+                '"Make a story. Then it will open."',
+                'Four empty slots in front of the door.',
+                'Card-shaped.'
+            ], true);
+            
+            await sleep(1500);
+            
+            await showNarrative(['"I need to find cards..."'], true);
+            
+            await sleep(1000);
+            
+            await showNarrative([
+                'I turn around.',
+                'Objects scattered in the room.',
+                'A mirror. A telephone. Writing on the wall. A drawer.'
+            ]);
+            
+            gameState.currentEvent = 'mirror';
+            await sleep(1500);
+            progressGame();
+        }
+
+        async function handleMirrorChoice(choice) {
+            const responses = {
+                1: ['I step closer.', 'The one in the mirror speaks.', '"Why are you here?"', 'Something glints beneath the mirror.'],
+                2: ['I swing my fist.', 'The mirror shatters.', 'Something glints among the shards.'],
+                3: ['I turn away.', 'A voice from the mirror.', '"It\'s okay to run."', 'Something at my feet.'],
+                4: ['"What?"', 'The one in the mirror smiles.', 'No answer.', 'Something appears on the mirror surface.']
+            };
+            
+            await showNarrative(responses[choice]);
+            await sleep(1000);
+            showCard('mirror', choice);
+        }
+
+        async function handleCallChoice(choice) {
+            const responses = {
+                1: ['I pick up.', 'On the other end—my own voice.', '"You shouldn\'t be there."', 'Something glints beneath the phone.'],
+                2: ['I ignore it.', 'The ringing grows louder.', 'Then suddenly stops.', 'Silence.', 'Something beside the phone.'],
+                3: ['I throw it.', 'It hits the floor.', 'The broken ringing continues.', 'Something glints among the pieces.'],
+                4: ['I pick up and hang up immediately.', 'In that moment, a whisper.', '"Why do you always do that?"', 'Something under the receiver.']
+            };
+            
+            await showNarrative(responses[choice]);
+            await sleep(1000);
+            showCard('call', choice);
+        }
+
+        async function handleWritingChoice(choice) {
+            if (choice === 1) {
+                // Text input mode
+                await showNarrative(['I place my finger on the wall.', 'What will I write?']);
+                textInputContainer.classList.remove('hidden');
+                textInput.placeholder = 'I am here because of ____';
+                textInput.focus();
+            } else {
+                const responses = {
+                    2: ['I try to erase it.', 'It won\'t disappear.', 'It grows clearer.', 'Something glints below the wall.'],
+                    3: ['I turn away without reading.', 'Behind me, the sound of words completing themselves.', 'I look back. Still blank.', 'Something at my feet.'],
+                    4: ['I stare.', 'The words slowly change.', '"You already know."', 'Something appears beside the writing.']
+                };
+                
+                await showNarrative(responses[choice]);
+                await sleep(1000);
+                showCard('writing', choice);
+            }
+        }
+
+        async function handleDrawerChoice(choice) {
+            const drawerNames = { 1: 'Regret', 2: 'Fear', 3: 'Wish' };
+            
+            if (choice === 4) {
+                await showNarrative([
+                    'I open nothing.',
+                    'The drawer slowly fades.',
+                    'Only something remains where it stood.'
+                ]);
+            } else {
+                await showNarrative([
+                    `I open "${drawerNames[choice]}."`,
+                    'Something inside.',
+                    'A glint beneath it.'
+                ]);
+            }
+            
+            await sleep(1000);
+            showCard('drawer', choice);
+        }
+
+        async function progressGame() {
+            switch (gameState.currentEvent) {
+                case 'mirror':
+                    gameState.currentEvent = 'call';
+                    await startCallEvent();
+                    break;
+                case 'call':
+                    gameState.currentEvent = 'writing';
+                    await startWritingEvent();
+                    break;
+                case 'writing':
+                    gameState.currentEvent = 'drawer';
+                    await startDrawerEvent();
+                    break;
+                case 'drawer':
+                    gameState.currentEvent = 'arrangement';
+                    await startArrangement();
+                    break;
+            }
+        }
+
+        async function startMirrorEvent() {
+            await showNarrative([
+                'A full-length mirror catches my eye.',
+                'Cracked.',
+                'I approach.'
+            ]);
+            
+            await sleep(1000);
+            
+            await showNarrative([
+                'My reflection.',
+                'But—the one in the mirror moves slightly delayed.',
+                'The one in the mirror opens their mouth.',
+                'No sound.'
+            ]);
+            
+            await sleep(500);
+            
+            showChoices([
+                { id: 'mirror', text: 'Step closer to read the lips' },
+                { id: 'mirror', text: 'Shatter the mirror' },
+                { id: 'mirror', text: 'Turn away' },
+                { id: 'mirror', text: 'Ask "What?"' }
+            ]);
+        }
+
+        async function startCallEvent() {
+            await showNarrative([
+                'An old telephone on the desk.',
+                'The cord is cut.'
+            ]);
+            
+            await sleep(1000);
+            
+            await showNarrative([
+                'Suddenly it rings.',
+                'Ring. Ring.'
+            ]);
+            
+            await sleep(500);
+            
+            await showNarrative(['"The cord is cut..."'], true);
+            
+            await sleep(500);
+            
+            showChoices([
+                { id: 'call', text: 'Answer it' },
+                { id: 'call', text: 'Ignore it' },
+                { id: 'call', text: 'Throw the phone' },
+                { id: 'call', text: 'Pick up and hang up immediately' }
+            ]);
+        }
+
+        async function startWritingEvent() {
+            await showNarrative([
+                'Faint writing on the white wall.',
+                'Looks like it was written with a finger.',
+                'I step closer.'
+            ]);
+            
+            await sleep(1000);
+            
+            await showNarrative([
+                '"I am here because of ____________."',
+                'A blank.'
+            ], true);
+            
+            await sleep(500);
+            
+            showChoices([
+                { id: 'writing', text: 'Fill in the blank with my finger' },
+                { id: 'writing', text: 'Try to erase the writing' },
+                { id: 'writing', text: 'Turn away without reading' },
+                { id: 'writing', text: 'Stare at it' }
+            ]);
+        }
+
+        async function startDrawerEvent() {
+            await showNarrative([
+                'A small dresser.',
+                'Seven drawers. Each with a label.'
+            ]);
+            
+            await sleep(1000);
+            
+            await showNarrative([
+                '"Yesterday" "Tomorrow" "Secret" "Regret" "Wish" "Fear" "Memory"'
+            ], true);
+            
+            await sleep(500);
+            
+            await showNarrative(['"I can only open one."'], true);
+            
+            await sleep(500);
+            
+            showChoices([
+                { id: 'drawer', text: 'Open "Regret"' },
+                { id: 'drawer', text: 'Open "Fear"' },
+                { id: 'drawer', text: 'Open "Wish"' },
+                { id: 'drawer', text: 'Open nothing' }
+            ]);
+        }
+
+        async function startArrangement() {
+            await showNarrative([
+                'Four cards collected.',
+                'I return to the door.',
+                'The four slots glow.'
+            ]);
+            
+            await sleep(1000);
+            
+            await showNarrative([
+                '"Arrange the cards in order."',
+                '"The order becomes your story."'
+            ], true);
+            
+            await sleep(1000);
+            
+            // Show arrangement UI
+            showArrangementUI();
+        }
+
+        function showArrangementUI() {
+            narrativeEl.innerHTML = '<p class="visible">Click the cards to arrange them in order.</p>';
+            
+            arrangementContainer.classList.remove('hidden');
+            arrangementContainer.innerHTML = `
+                <div class="arrangement-slots">
+                    <div class="arrange-slot" data-slot="0">
+                        <span class="slot-number">1</span>
+                    </div>
+                    <div class="arrange-slot" data-slot="1">
+                        <span class="slot-number">2</span>
+                    </div>
+                    <div class="arrange-slot" data-slot="2">
+                        <span class="slot-number">3</span>
+                    </div>
+                    <div class="arrange-slot" data-slot="3">
+                        <span class="slot-number">4</span>
+                    </div>
+                </div>
+                <div class="available-cards">
+                    ${gameState.cards.map((card, i) => `
+                        <div class="available-card" data-index="${i}">
+                            <span>${card.icon}</span> ${card.name}
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="submit-btn" id="confirm-arrangement" style="display:none;">COMPLETE</button>
+            `;
+            
+            // Add click handlers
+            const availableCards = document.querySelectorAll('.available-card');
+            const slots = document.querySelectorAll('.arrange-slot');
+            
+            availableCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    if (card.classList.contains('used')) return;
+                    
+                    const cardIndex = parseInt(card.dataset.index);
+                    const nextEmptySlot = Array.from(slots).find(s => !s.classList.contains('filled'));
+                    
+                    if (nextEmptySlot) {
+                        nextEmptySlot.classList.add('filled');
+                        nextEmptySlot.innerHTML = `
+                            <span class="slot-number">${parseInt(nextEmptySlot.dataset.slot) + 1}</span>
+                            <span class="slot-card-name">${gameState.cards[cardIndex].name}</span>
+                        `;
+                        nextEmptySlot.dataset.cardIndex = cardIndex;
+                        card.classList.add('used');
+                        card.style.opacity = '0.3';
+                        
+                        gameState.cardOrder.push(cardIndex);
+                        
+                        if (gameState.cardOrder.length === 4) {
+                            document.getElementById('confirm-arrangement').style.display = 'inline-block';
+                        }
+                    }
+                });
+            });
+            
+            document.getElementById('confirm-arrangement').addEventListener('click', () => {
+                startJournaling();
+            });
+        }
+
+        async function startJournaling() {
+            arrangementContainer.classList.add('hidden');
+            inventoryEl.classList.add('hidden');
+            
+            await showNarrative(['Complete the story of each card.']);
+            
+            await sleep(1000);
+            
+            // Create journal entries for each card in order
+            let journalHTML = '<div class="journal-section">';
+            
+            for (let i = 0; i < gameState.cardOrder.length; i++) {
+                const cardIndex = gameState.cardOrder[i];
+                const card = gameState.cards[cardIndex];
+                
+                journalHTML += `
+                    <div class="journal-entry">
+                        <div class="card-title">${i + 1}. ${card.name}</div>
+                        <div class="prompt-text">${card.prompt.replace('____', '<input type="text" class="text-input journal-input" data-card="${cardIndex}" placeholder="...">')}</div>
+                    </div>
+                `;
+            }
+            
+            journalHTML += '<button class="submit-btn" id="complete-story">OPEN THE DOOR</button></div>';
+            
+            narrativeEl.innerHTML = journalHTML;
+            
+            document.getElementById('complete-story').addEventListener('click', () => {
+                // Collect all journal entries
+                const inputs = document.querySelectorAll('.journal-input');
+                inputs.forEach(input => {
+                    const cardIndex = input.dataset.card;
+                    gameState.journalEntries[cardIndex] = input.value || '...';
+                });
+                
+                showFinalStory();
+            });
+        }
+
+        async function showFinalStory() {
+            let storyHTML = '<div class="final-story"><h2>YOUR STORY — CHAPTER 1</h2><div class="story-text">';
+            
+            for (let i = 0; i < gameState.cardOrder.length; i++) {
+                const cardIndex = gameState.cardOrder[i];
+                const card = gameState.cards[cardIndex];
+                const entry = gameState.journalEntries[cardIndex] || '...';
+                
+                const completedPrompt = card.prompt.replace('____', `<span class="emphasis">${entry}</span>`);
+                storyHTML += `<p>${completedPrompt}</p>`;
+            }
+            
+            storyHTML += '</div></div>';
+            storyHTML += '<div class="door-message">The door slowly opens.<br><br>"The first chapter of your story has been written."<br><br>Outside is dark.</div>';
+            
+            narrativeEl.innerHTML = storyHTML;
+            
+            // Log all collected data
+            console.log('=== GAME DATA ===');
+            console.log('Choices:', gameState.choices);
+            console.log('Cards:', gameState.cards);
+            console.log('Card Order:', gameState.cardOrder);
+            console.log('Journal Entries:', gameState.journalEntries);
+            console.log('Text Responses:', gameState.responses);
+        }
+
+        // Start Game
+        async function startGame() {
+            await sleep(2000);
+            
+            await showNarrative([
+                'Darkness.',
+                'Slowly brightening.',
+                'White. Everything white.'
+            ]);
+            
+            await sleep(1500);
+            
+            await showNarrative([
+                'I open my eyes.',
+                'A ceiling. A dim bulb.',
+                'I sit up.',
+                'Walls everywhere. White walls.',
+                'Objects scattered around.'
+            ]);
+            
+            await sleep(1000);
+            
+            await showNarrative(['"...Where am I?"'], true);
+            
+            await sleep(1500);
+            
+            await showNarrative([
+                'From behind—',
+                'Footsteps.'
+            ]);
+            
+            await sleep(500);
+            
+            showChoices([
+                { id: 'opening', text: 'Go toward the sound' },
+                { id: 'opening', text: 'Look for something to use as a weapon' },
+                { id: 'opening', text: 'Hide' },
+                { id: 'opening', text: 'Ignore it and stay still' }
+            ]);
+        }
+
+        // Initialize
+        startGame();
+    </script>
+</body>
+</html>

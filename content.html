@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDP Colloquium II - Contents</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            font-family: 'Cardo', serif;
+            color: #e0e0e0;
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+        }
+
+        /* Side Navigation */
+        .side-nav {
+            position: fixed;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .side-nav a {
+            width: 8px;
+            height: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .side-nav a:hover,
+        .side-nav a.active {
+            background: #fff;
+            border-color: #fff;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 40px 100px;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .section-number {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .section-symbol {
+            font-size: 48px;
+            opacity: 0.8;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .section-content {
+            font-size: 18px;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .section-content p {
+            margin-bottom: 20px;
+        }
+
+        .placeholder {
+            padding: 40px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-style: italic;
+        }
+
+        .hypothesis-text {
+            font-size: 24px;
+            font-style: italic;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .content-block {
+            margin-bottom: 50px;
+        }
+
+        .content-block h3 {
+            font-size: 22px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .content-block p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .content-block strong {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .scale-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .scale-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .scale-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 1px;
+        }
+
+        .scale-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .highlight-block {
+            padding: 30px;
+            border-left: 2px solid rgba(139, 35, 35, 0.6);
+            background: rgba(139, 35, 35, 0.05);
+            margin: 40px 0;
+        }
+
+        .highlight-block p {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .diagram-container {
+            margin: 50px 0;
+            width: 100%;
+            height: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #050505;
+        }
+
+        .diagram-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Popup trigger words */
+        .popup-trigger {
+            color: rgba(139, 35, 35, 0.9);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border-bottom: 1px dotted rgba(139, 35, 35, 0.5);
+        }
+
+        .popup-trigger:hover {
+            color: #fff;
+        }
+
+        /* Large popup overlay */
+        .design-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(5, 5, 5, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .design-popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-text {
+            font-size: 15vw;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.95);
+            text-transform: uppercase;
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .design-popup.active .popup-text {
+            transform: scale(1);
+        }
+
+        .popup-desc {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 30px;
+            letter-spacing: 2px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        }
+
+        .design-popup.active .popup-desc {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Precedents Grid - Scattered Layout */
+        .precedents-section {
+            min-height: auto;
+            padding-bottom: 100px;
+        }
+
+        .precedents-section .section-content {
+            position: relative;
+            width: 100%;
+        }
+
+        .precedent-category {
+            margin: 60px 0 30px;
+            text-align: center;
+        }
+
+        .category-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 400;
+        }
+
+        .precedent-cluster {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            margin-bottom: 60px;
+        }
+
+        .precedent-item {
+            position: absolute;
+            overflow: hidden;
+            cursor: pointer;
+            background: #111;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .precedent-item:hover {
+            z-index: 100 !important;
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .precedent-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(0.9) brightness(0.8);
+            transition: all 0.5s ease;
+        }
+
+        .precedent-item:hover img {
+            filter: grayscale(100%) contrast(0.8) brightness(0.25);
+        }
+
+        .precedent-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 15px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .precedent-item:hover .precedent-overlay {
+            opacity: 1;
+        }
+
+        .precedent-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .precedent-desc {
+            font-size: 11px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+        }
+
+        /* Small decorative squares */
+        .deco-square {
+            position: absolute;
+            background: #1a1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .precedent-cluster {
+                min-height: 800px;
+            }
+            
+            .precedent-item {
+                position: relative !important;
+                width: 100% !important;
+                height: 200px !important;
+                margin-bottom: 15px;
+                transform: none !important;
+            }
+        }
+
+        /* Proof of Concept Section */
+        .proof-section {
+            min-height: auto;
+        }
+
+        .proof-block {
+            margin-bottom: 80px;
+        }
+
+        .proof-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background: #111;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 450px;
+        }
+
+        .carousel-card {
+            position: absolute;
+            width: 300px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.8) translateX(100px);
+            pointer-events: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .carousel-card.active {
+            opacity: 1;
+            transform: scale(1) translateX(0);
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .carousel-card.prev {
+            opacity: 0.5;
+            transform: scale(0.85) translateX(-320px);
+            z-index: 5;
+        }
+
+        .carousel-card.next {
+            opacity: 0.5;
+            transform: scale(0.85) translateX(320px);
+            z-index: 5;
+        }
+
+        .carousel-card.far-prev {
+            opacity: 0.2;
+            transform: scale(0.7) translateX(-500px);
+            z-index: 1;
+        }
+
+        .carousel-card.far-next {
+            opacity: 0.2;
+            transform: scale(0.7) translateX(500px);
+            z-index: 1;
+        }
+
+        .carousel-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .carousel-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: #fff;
+            transform: scale(1.2);
+        }
+
+        /* Data Diagram Styles */
+        .data-diagram-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 40px 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+            border-radius: 20px;
+        }
+
+        .data-orb {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .data-orb:hover {
+            transform: scale(1.1);
+        }
+
+        .orb-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: orbPulse 3s ease-in-out infinite;
+        }
+
+        .orb-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255,255,255,0.5);
+        }
+
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .data-label {
+            position: absolute;
+            max-width: 220px;
+        }
+
+        .data-label-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .data-label-desc {
+            font-size: 12px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Data Popup */
+        .data-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: rgba(20, 20, 20, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px 40px;
+            min-width: 350px;
+            max-width: 450px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .data-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .data-popup h4 {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .popup-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .popup-detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-value {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .popup-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .popup-tag {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Analysis Steps */
+        .analysis-steps {
+            margin: 30px 0;
+        }
+
+        .analysis-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .analysis-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            flex-shrink: 0;
+        }
+
+        .step-meta {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+        }
+
+        /* Materials Diagram */
+        .materials-diagram-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 40px 0;
+        }
+
+        .material-orb {
+            position: absolute;
+            width: 200px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .material-orb:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .material-orb-inner {
+            text-align: center;
+        }
+
+        .orb-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.9);
+            display: block;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .orb-items {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .orb-items span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Material Popup with Image */
+        .material-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: rgba(245, 243, 238, 0.98);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .material-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .material-popup h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            letter-spacing: 0.5px;
+        }
+
+        .material-popup img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .material-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .material-table th {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+            color: rgba(0, 0, 0, 0.5);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+        }
+
+        .material-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            color: rgba(0, 0, 0, 0.8);
+            vertical-align: top;
+        }
+
+        .material-table td strong {
+            color: #1a1a1a;
+        }
+
+        .material-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Limitations List */
+        .limitations-list {
+            margin: 30px 0;
+        }
+
+        .limitation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .limitation-item:last-child {
+            border-bottom: none;
+        }
+
+        .limitation-number {
+            width: 24px;
+            height: 24px;
+            background: rgba(139, 35, 35, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            flex-shrink: 0;
+        }
+
+        .limitation-item p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Decorative elements */
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            margin: 30px 0;
+        }
+
+        /* Noise texture overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Card Preview */
+        .card-mini {
+            display: inline-block;
+            width: 60px;
+            height: 90px;
+            background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .side-nav {
+                display: none;
+            }
+            
+            .container {
+                padding: 100px 20px 60px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .section {
+                min-height: auto;
+                padding: 60px 0;
+            }
+        }
+
+        /* Bibliography Styles */
+        .bibliography-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .bib-category {
+            margin-bottom: 50px;
+        }
+
+        .bib-category-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bib-item {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bib-item:last-child {
+            border-bottom: none;
+        }
+
+        .bib-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .bib-title:hover {
+            color: rgba(255, 200, 150, 1);
+            border-bottom-color: rgba(255, 200, 150, 0.5);
+        }
+
+        .bib-author {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .bib-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Data Source Orbit Diagram - New Design */
+        .data-orbit-container {
+            position: relative;
+            width: 100%;
+            height: 800px;
+            margin: 60px 0;
+            background: radial-gradient(ellipse at center, rgba(20, 40, 30, 0.4) 0%, transparent 70%);
+        }
+
+        .data-orbit-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 20;
+        }
+
+        .data-orbit-center h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .data-orbit-center p {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .data-orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .data-orbit-ring.outer {
+            width: 650px;
+            height: 650px;
+            animation: orbitRotateOuter 120s linear infinite;
+        }
+
+        .data-orbit-ring.inner {
+            width: 320px;
+            height: 320px;
+            animation: orbitRotateInner 80s linear infinite reverse;
+        }
+
+        @keyframes orbitRotateOuter {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes orbitRotateInner {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .data-node {
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        .data-node:hover {
+            transform: scale(1.15);
+            filter: brightness(1.3);
+            z-index: 100;
+        }
+
+        .data-node-bubble {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            animation: nodePulse 4s ease-in-out infinite;
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { box-shadow: 0 0 30px var(--glow-color, rgba(255,255,255,0.2)); }
+            50% { box-shadow: 0 0 50px var(--glow-color, rgba(255,255,255,0.4)); }
+        }
+
+        /* Node Colors */
+        .data-node-bubble.beige {
+            background: radial-gradient(circle at 30% 30%, rgba(200, 180, 150, 0.6), rgba(160, 140, 110, 0.4));
+            --glow-color: rgba(200, 180, 150, 0.3);
+        }
+
+        .data-node-bubble.brown {
+            background: radial-gradient(circle at 30% 30%, rgba(160, 120, 90, 0.7), rgba(120, 80, 50, 0.5));
+            --glow-color: rgba(160, 120, 90, 0.3);
+        }
+
+        .data-node-bubble.red {
+            background: radial-gradient(circle at 30% 30%, rgba(180, 80, 70, 0.7), rgba(140, 50, 40, 0.5));
+            --glow-color: rgba(180, 80, 70, 0.4);
+        }
+
+        .data-node-bubble.yellow {
+            background: radial-gradient(circle at 30% 30%, rgba(180, 160, 80, 0.7), rgba(150, 130, 50, 0.5));
+            --glow-color: rgba(180, 160, 80, 0.4);
+        }
+
+        .data-node-bubble.green {
+            background: radial-gradient(circle at 30% 30%, rgba(80, 160, 100, 0.7), rgba(50, 120, 70, 0.5));
+            --glow-color: rgba(80, 160, 100, 0.4);
+        }
+
+        .data-node-bubble.teal {
+            background: radial-gradient(circle at 30% 30%, rgba(100, 160, 150, 0.6), rgba(70, 130, 120, 0.4));
+            --glow-color: rgba(100, 160, 150, 0.3);
+        }
+
+        .data-node-bubble.gray {
+            background: radial-gradient(circle at 30% 30%, rgba(140, 140, 140, 0.5), rgba(100, 100, 100, 0.3));
+            --glow-color: rgba(140, 140, 140, 0.3);
+        }
+
+        .data-node-bubble.purple {
+            background: radial-gradient(circle at 30% 30%, rgba(120, 100, 140, 0.6), rgba(90, 70, 110, 0.4));
+            --glow-color: rgba(120, 100, 140, 0.3);
+        }
+
+        .node-title {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 6px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+
+        .node-items {
+            font-size: 8px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Political Spectrum Label */
+        .spectrum-label-float {
+            position: absolute;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Center sovereignty node */
+        .center-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            z-index: 15;
+        }
+
+        .center-node .data-node-bubble {
+            background: radial-gradient(circle at 30% 30%, rgba(60, 80, 60, 0.8), rgba(40, 60, 40, 0.6));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            --glow-color: rgba(100, 150, 100, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .data-orbit-container {
+                height: 600px;
+            }
+            
+            .data-orbit-ring.outer {
+                width: 450px;
+                height: 450px;
+            }
+            
+            .data-orbit-ring.inner {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .data-node {
+                transform: scale(0.8);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-logo">✦</a>
+        <a href="index.html" class="back-btn">← Back to Cards</a>
+    </nav>
+
+    <nav class="side-nav">
+        <a href="#hypothesis" title="Hypothesis"></a>
+        <a href="#project" title="Project"></a>
+        <a href="#computational" title="Computational"></a>
+        <a href="#design" title="Design Methods"></a>
+        <a href="#precedents" title="Precedents"></a>
+        <a href="#proof" title="Proof"></a>
+        <a href="#audience" title="Audience"></a>
+        <a href="#data" title="Data"></a>
+        <a href="#materials" title="Materials"></a>
+        <a href="#research" title="Research"></a>
+        <a href="#sources" title="Sources"></a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Section A: Hypothesis -->
+        <section id="hypothesis" class="section">
+            <div class="section-header">
+                <span class="section-number">I</span>
+                <span class="section-symbol">◯</span>
+            </div>
+            <h2 class="section-title">Hypothesis</h2>
+            <p class="section-subtitle">One-sentence question</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <p class="hypothesis-text">
+                    "Can self-directed narrative choices in an oracle-card narrative RPG reveal unconscious defense patterns without external measurement — and connect strangers through shared psychological vulnerability?"
+                </p>
+            </div>
+        </section>
+
+        <!-- Section B: Project -->
+        <section id="project" class="section">
+            <div class="section-header">
+                <span class="section-number">II</span>
+                <span class="section-symbol">△</span>
+            </div>
+            <h2 class="section-title">Project</h2>
+            <p class="section-subtitle">Project Description</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <div class="content-block">
+                    <h3>Emotional AI?</h3>
+                    <p>As the Affective Computing market expands at a 30.6% growth rate through 2030, emotion data is becoming a new infrastructure. However, technologies that 'read' emotions from the outside erode individual emotional sovereignty and create risks of behavioral manipulation. This project experiments with an alternative ethics of emotion technology through self-discovery rather than measurement, re-narration rather than profiling — proposing a different possibility that it can mediate self-understanding and relationship formation.</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>The Paradox of Connection</h3>
+                    <p>We are starving for relationships in a world saturated with connection. Loneliness, cognitive overload, identity confusion. This project explores structures that paradoxically create intimacy by sharing vulnerability — can anonymity actually become a condition for genuine connection?</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>Therapeutic Value</h3>
+                    <p>Recognition of defense mechanisms is a core change mechanism in psychodynamic therapy. Yet access to professional treatment remains limited. This project creates preconditions within the safe container of a game where people can notice and reinterpret their own defense patterns — not as diagnosis or treatment, but as seeds of self-awareness.</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>Virtual Space</h3>
+                    <p>Consequently, the space functions as an anonymous confession room, a laboratory for experimenting and rewriting emotional patterns, and a public environment where each other's vulnerabilities can safely resonate.</p>
+                    
+                    <p><strong>Embodiment of Spatial Metaphor:</strong><br>
+                    In therapy, people naturally describe their inner world through spatial metaphors: rooms, corridors, gardens, doors. This project translates this psychological spatial language into actual game environments. The White Room is not mere background but transformable psychological architecture that reflects the player's emotional state and defense patterns.</p>
+                    
+                    <p><strong>Therapeutic Container Through Space:</strong><br>
+                    Architecture can be a psychological container beyond physical shelter. In this project, Room signifies compartmentalized self, Corridor represents transitional space, and Garden means a place of growth and integration. Players explore the space while simultaneously exploring the terrain of their inner world.</p>
+                    
+                    <p><strong>Healing Potential of Digital Space:</strong><br>
+                    XR and game environments enable new types of therapeutic spaces. What physical architecture cannot do — adaptive environments that respond in real-time to users' psychological states — digital spaces can realize. This project is a prototype of that possibility.</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>Scale</h3>
+                    <div class="scale-grid">
+                        <div class="scale-item">
+                            <span class="scale-label">Individual</span>
+                            <span class="scale-desc">Recognition of one's own defense mechanism patterns, making the unconscious conscious, reconstructing self-narrative</span>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Interpersonal</span>
+                            <span class="scale-desc">Witnessing others' defense patterns through anonymous ending sharing, recognizing "I'm not the only one"</span>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Collective</span>
+                            <span class="scale-desc">Mapping emotional patterns across the community, resonance of collective vulnerability</span>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Spatial</span>
+                            <span class="scale-desc">Game environment as psychological metaphor, Room-Corridor-Garden structure</span>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Temporal</span>
+                            <span class="scale-desc">In-game choice accumulation → post-game wearable trigger detection → everyday awareness</span>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Techno-ethical</span>
+                            <span class="scale-desc">Emotion AI's measurement paradigm vs. self-discovery paradigm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section C: Computational Methods -->
+        <section id="computational" class="section">
+            <div class="section-header">
+                <span class="section-number">III</span>
+                <span class="section-symbol">⬡</span>
+            </div>
+            <h2 class="section-title">Computational Methods</h2>
+            <p class="section-subtitle">Computational Methodology</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <div class="content-block">
+                    <h3>1. Behavioral Pattern Clustering</h3>
+                    <p>This project does not directly 'measure' emotions. Instead, it collects and clusters player choice patterns — what choices they make and what stories they create. This approach is valid because Defense Mechanism Rating Scales (DMRS) already identifies defense mechanisms through narrative-based coding methodology. The algorithm doesn't read emotions; it finds recurring structures in behavioral sequences.</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>2. Response Latency Analysis</h3>
+                    <p>What matters as much as the choice itself is the time it takes to decide. Hesitation before certain cards, dwell time in specific rooms, gaze patterns just before decisions — this temporal data reveals unconscious conflicts behind conscious choices. This isn't 'reading' emotions from outside, but mirroring patterns the player themselves doesn't know.</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>3. Biosignal as Context, Not Classification</h3>
+                    <p>HRV and eye-tracking data are not used for emotion labeling. Instead, they record the physiological context in which choices are made. A choice made during high HRV variability and one made in a stable state carry different meanings even when selecting the same card. This approach aligns with Lisa Feldman Barrett's theory of constructed emotion — emotions are not read but constructed within context.</p>
+                </div>
+
+                <div class="content-block highlight-block">
+                    <p><em>The algorithm only presents patterns; meaning-making belongs to the player. This is where it meets Jung's concept of synchronicity — the cards don't give answers; the player projects their inner world onto the cards.</em></p>
+                </div>
+
+                <!-- Interactive Diagram Embed -->
+                <div class="diagram-container">
+                    <iframe src="diagram-flow.html" class="diagram-frame" title="Process Flow Diagram"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section D: Design Methods -->
+        <section id="design" class="section">
+            <div class="section-header">
+                <span class="section-number">IV</span>
+                <span class="section-symbol">◈</span>
+            </div>
+            <h2 class="section-title">Design Methods</h2>
+            <p class="section-subtitle">Design Methodology</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <div class="content-block">
+                    <p>This project is closer to a <span class="popup-trigger" data-popup="participatory">participatory</span> + <span class="popup-trigger" data-popup="speculative">speculative</span> + <span class="popup-trigger" data-popup="critical">critical design</span> practice that experiments with the power structures surrounding emotion technology and defense mechanisms.</p>
+                    
+                    <p>It validates through participatory systems, and concretizes and tests theory through iterative prototyping. Players are not users consuming a finished solution, but participants who co-construct their defense patterns and their meanings through choices, narrative writing, and ending sharing.</p>
+                    
+                    <p>In other words, they experience <strong>self-discovery, not measurement</strong>; <strong>projection, not judgment</strong>; <strong>awareness, not diagnosis</strong>.</p>
+                    
+                    <p>Simultaneously, while referencing the existing Affective Computing paradigm that measures and predicts emotions, this is also a speculative experiment imagining future emotional technology infrastructure under the assumption: <em>"What if emotion data became a medium for ritual, resonance, and awareness rather than diagnosis?"</em></p>
+                    
+                    <p>In this sense, this project can be positioned as <strong>critical interaction design</strong> that embodies defense mechanisms as game/spatial experience and raises questions by revealing how emotion data is used, and as <strong>participatory affective prototyping</strong>.</p>
+                </div>
+
+                <!-- Popup overlays -->
+                <div class="design-popup" id="popup-participatory">
+                    <span class="popup-text">PARTICIPATORY</span>
+                    <span class="popup-desc">Participatory Design — Players co-construct meaning</span>
+                </div>
+                <div class="design-popup" id="popup-speculative">
+                    <span class="popup-text">SPECULATIVE</span>
+                    <span class="popup-desc">Speculative Design — Imagining future emotion technology</span>
+                </div>
+                <div class="design-popup" id="popup-critical">
+                    <span class="popup-text">CRITICAL</span>
+                    <span class="popup-desc">Critical Design — Questioning power structures</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section E: Precedents -->
+        <section id="precedents" class="section precedents-section">
+            <div class="section-header">
+                <span class="section-number">V</span>
+                <span class="section-symbol">☽</span>
+            </div>
+            <h2 class="section-title">Precedents</h2>
+            <p class="section-subtitle">Prior Examples</p>
+            <div class="divider"></div>
+            
+            <div class="section-content">
+                <!-- All precedents in one scattered cluster -->
+                <div class="precedent-cluster" id="precedentCluster">
+                    <!-- Decorative squares -->
+                    <div class="deco-square" style="width: 20px; height: 20px; left: 5%; top: 10%;"></div>
+                    <div class="deco-square" style="width: 15px; height: 15px; right: 8%; top: 60%;"></div>
+                    <div class="deco-square" style="width: 25px; height: 25px; left: 2%; bottom: 15%;"></div>
+                    <div class="deco-square" style="width: 18px; height: 18px; right: 15%; bottom: 5%;"></div>
+
+                    <!-- Game / Interactive -->
+                    <div class="precedent-item" style="width: 220px; height: 150px; left: 25%; top: 0; transform: rotate(-2deg); z-index: 5;">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg" alt="Celeste">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Celeste (2018)</span>
+                            <p class="precedent-desc">A platformer addressing anxiety and depression. Play patterns reveal psychological structure.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="precedent-item" style="width: 200px; height: 130px; left: 55%; top: 5%; transform: rotate(3deg); z-index: 4;">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/342260/header.jpg" alt="Nevermind">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Nevermind (2015)</span>
+                            <p class="precedent-desc">Biofeedback horror game. Uses biosignals as context, not classification.</p>
+                        </div>
+                    </div>
+
+                    <div class="precedent-item" style="width: 180px; height: 120px; left: 5%; top: 15%; transform: rotate(-4deg); z-index: 3;">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1082430/header.jpg" alt="Before Your Eyes">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Before Your Eyes (2021)</span>
+                            <p class="precedent-desc">Precedent for gaze data integrated into gameplay.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="precedent-item" style="width: 140px; height: 100px; left: 78%; top: 15%; transform: rotate(1deg); z-index: 6;">
+                        <img src="Journaling.png" alt="Vampire Journaling">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Vampire Journaling</span>
+                            <p class="precedent-desc">Direct inspiration for oracle-card structure.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="precedent-item" style="width: 150px; height: 110px; left: 0%; top: 38%; transform: rotate(2deg); z-index: 7;">
+                        <img src="Rorschach : TAT.png" alt="Rorschach">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Rorschach / TAT</span>
+                            <p class="precedent-desc">Principle of projecting self onto abstract symbols.</p>
+                        </div>
+                    </div>
+
+                    <!-- Apps / Products -->
+                    <div class="precedent-item" style="width: 190px; height: 140px; left: 20%; top: 35%; transform: rotate(-1deg); z-index: 8;">
+                        <img src="Co-Star.png" alt="Co-Star">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Co-Star</span>
+                            <p class="precedent-desc">Returns interpretation sovereignty to users.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="precedent-item" style="width: 170px; height: 115px; left: 48%; top: 32%; transform: rotate(4deg); z-index: 9;">
+                        <img src="koko.png" alt="Koko">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Koko</span>
+                            <p class="precedent-desc">Vulnerability sharing has therapeutic value.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="precedent-item" style="width: 160px; height: 120px; left: 72%; top: 38%; transform: rotate(-3deg); z-index: 10;">
+                        <img src="Replika.png" alt="Replika">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Replika</span>
+                            <p class="precedent-desc">Resonance through connection with anonymous others.</p>
+                        </div>
+                    </div>
+
+                    <!-- Theory / Academic -->
+                    <div class="precedent-item" style="width: 210px; height: 145px; left: 8%; top: 58%; transform: rotate(1deg); z-index: 11;">
+                        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400" alt="Barrett">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Lisa Feldman Barrett (2017)</span>
+                            <p class="precedent-desc">Emotions are not read but constructed.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="precedent-item" style="width: 185px; height: 125px; left: 35%; top: 62%; transform: rotate(-2deg); z-index: 12;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Vaillant">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">George Vaillant (1992)</span>
+                            <p class="precedent-desc">Four-tier hierarchy model of defense mechanisms.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="precedent-item" style="width: 195px; height: 135px; left: 60%; top: 58%; transform: rotate(2deg); z-index: 13;">
+                        <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=400" alt="Jung">
+                        <div class="precedent-overlay">
+                            <span class="precedent-title">Carl Jung — Synchronicity</span>
+                            <p class="precedent-desc">Users project meaning onto symbols.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section F: Proof of Concept -->
+        <section id="proof" class="section proof-section">
+            <div class="section-header">
+                <span class="section-number">VI</span>
+                <span class="section-symbol">✧</span>
+            </div>
+            <h2 class="section-title">Proof of Concept</h2>
+            <p class="section-subtitle">Concept Demonstration</p>
+            <div class="divider"></div>
+            
+            <div class="section-content">
+                <!-- Video Section -->
+                <div class="proof-block">
+                    <h3 class="proof-label">Trailer</h3>
+                    <div class="video-container">
+                        <iframe 
+                            src="https://www.youtube.com/embed/uUj8MCKf_J0" 
+                            title="The White Room Trailer"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="proof-block">
+                    <h3 class="proof-label">First Room Simulation</h3>
+                    <div class="video-container">
+                        <iframe 
+                            src="https://www.youtube.com/embed/zrJVJ7L0JxI" 
+                            title="First Room Simulation"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Game Story Examples Carousel -->
+                <div class="proof-block">
+                    <h3 class="proof-label">Game Story Examples</h3>
+                    <div class="carousel-container" id="gameCarousel">
+                        <div class="carousel-track">
+                            <div class="carousel-card active">
+                                <img src="game_01.png" alt="Game Story 1">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="game_02.png" alt="Game Story 2">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="game_03.png" alt="Game Story 3">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="game_04.png" alt="Game Story 4">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="game_05.png" alt="Game Story 5">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="game_06.png" alt="Game Story 6">
+                            </div>
+                        </div>
+                        <div class="carousel-nav">
+                            <button class="carousel-btn prev" onclick="moveCarousel('game', -1)">←</button>
+                            <div class="carousel-dots" id="gameDots"></div>
+                            <button class="carousel-btn next" onclick="moveCarousel('game', 1)">→</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Flow Carousel -->
+                <div class="proof-block">
+                    <h3 class="proof-label">Overall Flow</h3>
+                    <div class="carousel-container" id="flowCarousel">
+                        <div class="carousel-track">
+                            <div class="carousel-card active">
+                                <img src="flow_01.png" alt="Flow 1">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="flow_02.png" alt="Flow 2">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="flow_03.png" alt="Flow 3">
+                            </div>
+                            <div class="carousel-card">
+                                <img src="flow_04.png" alt="Flow 4">
+                            </div>
+                        </div>
+                        <div class="carousel-nav">
+                            <button class="carousel-btn prev" onclick="moveCarousel('flow', -1)">←</button>
+                            <div class="carousel-dots" id="flowDots"></div>
+                            <button class="carousel-btn next" onclick="moveCarousel('flow', 1)">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section G: Audience -->
+        <section id="audience" class="section">
+            <div class="section-header">
+                <span class="section-number">VII</span>
+                <span class="section-symbol">◎</span>
+            </div>
+            <h2 class="section-title">Audience</h2>
+            <p class="section-subtitle">Target Users</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <div class="content-block">
+                    <h3>Primary Audience</h3>
+                    <p>The core audience for this project is <strong>adults aged 20-35</strong> who are interested in self-understanding but find it difficult to access professional therapy or feel uncomfortable with "measurement-judgment" style Emotion AI. We target the <em>"therapy-curious but not therapy-ready"</em> demographic who enjoy choice-based narrative games, are open to alternative reflective tools like tarot or journaling, and value data sovereignty.</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>Excluded Audience</h3>
+                    <p>Explicitly excluded are those in acute mental health crisis, those seeking clinical diagnosis, those pursuing emotional "optimization," and those who cannot tolerate ambiguity. This system does not replace diagnosis or treatment; it only provides a <strong>precondition for awareness</strong>.</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>Alternative Contexts</h3>
+                    <div class="scale-grid">
+                        <div class="scale-item">
+                            <span class="scale-label">Youth-Oriented</span>
+                            <span class="scale-desc">Frame as "emotional response styles" instead of defense mechanisms</span>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Clinical Setting</span>
+                            <span class="scale-desc">Requires therapist dashboard and HIPAA compliance</span>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Art Installation</span>
+                            <span class="scale-desc">Condensed to one-time experience without wearables</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px; color: rgba(255,255,255,0.6); font-style: italic;">Depth, integration methods, and framing vary by audience, but the core principle — interpretation sovereignty belongs to the user — remains unchanged.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section H: Data -->
+        <section id="data" class="section">
+            <div class="section-header">
+                <span class="section-number">VIII</span>
+                <span class="section-symbol">▣</span>
+            </div>
+            <h2 class="section-title">Data</h2>
+            <p class="section-subtitle">Data Architecture</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <div class="content-block">
+                    <p>This project utilizes <strong>4 layers of data</strong>.</p>
+                </div>
+
+                <!-- Interactive Data Diagram -->
+                <div class="data-diagram-container">
+                    <div class="data-orb" id="orb-behavioral" style="left: 15%; top: 20%;">
+                        <div class="orb-glow" style="background: radial-gradient(circle, rgba(255,220,150,0.8) 0%, rgba(255,200,100,0.4) 40%, transparent 70%);"></div>
+                        <div class="orb-core" style="background: radial-gradient(circle, #fff 0%, rgba(255,220,150,0.9) 100%);"></div>
+                    </div>
+                    <div class="data-label" style="left: 2%; top: 5%;">
+                        <span class="data-label-title" style="color: #e8a84c;">IN-GAME BEHAVIORAL</span>
+                        <p class="data-label-desc">Card selection storytelling sequences, spatial exploration narrative data, dwell time, choice latency — core analysis target, self-collected</p>
+                    </div>
+
+                    <div class="data-orb" id="orb-biosignal" style="left: 45%; top: 5%;">
+                        <div class="orb-glow" style="background: radial-gradient(circle, rgba(255,180,200,0.8) 0%, rgba(255,150,180,0.4) 40%, transparent 70%);"></div>
+                        <div class="orb-core" style="background: radial-gradient(circle, #fff 0%, rgba(255,180,200,0.9) 100%);"></div>
+                    </div>
+                    <div class="data-label" style="right: 2%; top: 0;">
+                        <span class="data-label-title" style="color: #d64c7c;">BIOSIGNAL CONTEXT</span>
+                        <p class="data-label-desc">HRV, eye tracking — used as context for choices, not emotion labeling. Requires wearable API, high privacy sensitivity</p>
+                    </div>
+
+                    <div class="data-orb" id="orb-selfdefined" style="left: 65%; top: 25%;">
+                        <div class="orb-glow" style="background: radial-gradient(circle, rgba(150,220,200,0.8) 0%, rgba(100,200,180,0.4) 40%, transparent 70%);"></div>
+                        <div class="orb-core" style="background: radial-gradient(circle, #fff 0%, rgba(150,220,200,0.9) 100%);"></div>
+                    </div>
+                    <div class="data-label" style="right: 2%; top: 45%;">
+                        <span class="data-label-title" style="color: #4ca89c;">SELF-DEFINED</span>
+                        <p class="data-label-desc">User-defined trigger data: selection, modification, custom additions — under user sovereignty</p>
+                    </div>
+
+                    <div class="data-orb" id="orb-community" style="left: 35%; top: 50%;">
+                        <div class="orb-glow" style="background: radial-gradient(circle, rgba(150,180,220,0.8) 0%, rgba(100,150,200,0.4) 40%, transparent 70%);"></div>
+                        <div class="orb-core" style="background: radial-gradient(circle, #fff 0%, rgba(150,180,220,0.9) 100%);"></div>
+                    </div>
+                    <div class="data-label" style="left: 2%; bottom: 5%;">
+                        <span class="data-label-title" style="color: #4c7cd6;">ANONYMOUS COMMUNITY</span>
+                        <p class="data-label-desc">Anonymized ending narratives and pattern clusters — shared only after opt-in consent</p>
+                    </div>
+                </div>
+
+                <!-- Popup Details -->
+                <div class="data-popup" id="popup-behavioral">
+                    <h4>In-Game Behavioral</h4>
+                    <div class="popup-detail">
+                        <span class="detail-label">Collection Method</span>
+                        <span class="detail-value">Unity/Godot event logging, JSON output</span>
+                    </div>
+                    <div class="popup-detail">
+                        <span class="detail-label">Expected Volume</span>
+                        <span class="detail-value">~500-1000 events per player per session</span>
+                    </div>
+                </div>
+
+                <div class="data-popup" id="popup-biosignal">
+                    <h4>Biosignal Context</h4>
+                    <div class="popup-detail">
+                        <span class="detail-label">Context</span>
+                        <span class="detail-value">Wearable API (Apple Watch, Fitbit, Garmin)</span>
+                    </div>
+                    <div class="popup-detail">
+                        <span class="detail-label">Eye Tracking</span>
+                        <span class="detail-value">Tobii, WebGazer.js (webcam-based)</span>
+                    </div>
+                    <div class="popup-detail">
+                        <span class="detail-label">Timing</span>
+                        <span class="detail-value">In-game timing log</span>
+                    </div>
+                </div>
+
+                <div class="data-popup" id="popup-selfdefined">
+                    <h4>Self-Defined</h4>
+                    <div class="popup-tags">
+                        <span class="popup-tag">Selected Triggers</span>
+                        <span class="popup-tag">Custom Triggers</span>
+                        <span class="popup-tag">Modifications</span>
+                        <span class="popup-tag">Activation Log</span>
+                        <span class="popup-tag">Response Choice</span>
+                    </div>
+                </div>
+
+                <div class="data-popup" id="popup-community">
+                    <h4>Anonymous Community</h4>
+                    <div class="popup-tags">
+                        <span class="popup-tag">Ending Narrative</span>
+                        <span class="popup-tag">Pattern Cluster</span>
+                        <span class="popup-tag">Choice Sequence</span>
+                        <span class="popup-tag">Resonance Match %</span>
+                    </div>
+                </div>
+
+                <!-- Initial Analysis -->
+                <div class="content-block" style="margin-top: 60px;">
+                    <h3>Initial Analysis</h3>
+                    <p>Initial analysis proceeds in <strong>3 stages</strong>:</p>
+                    <div class="analysis-steps">
+                        <div class="analysis-step">
+                            <span class="step-number">1</span>
+                            <p>Narrative analysis by card arrangement - defense mechanism correlation verification <span class="step-meta">(n=10-20)</span></p>
+                        </div>
+                        <div class="analysis-step">
+                            <span class="step-number">2</span>
+                            <p>Cluster consistency and self-awareness rate verification <span class="step-meta">(n=50-100)</span></p>
+                        </div>
+                        <div class="analysis-step">
+                            <span class="step-number">3</span>
+                            <p>Wearable trigger accuracy and intervention effect verification <span class="step-meta">(n=20-30)</span></p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 30px; color: rgba(255,255,255,0.6);">Data ethics follow principles of <em>minimal collection, interpretation sovereignty, opt-in sharing, right to deletion, and prohibition of third-party sales</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section I: Materials / Sensors -->
+        <section id="materials" class="section">
+            <div class="section-header">
+                <span class="section-number">IX</span>
+                <span class="section-symbol">⟡</span>
+            </div>
+            <h2 class="section-title">Materials / Sensors</h2>
+            <p class="section-subtitle">Technical Stack</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <div class="content-block">
+                    <h3>Technical Architecture</h3>
+                </div>
+
+                <!-- Technical Architecture Orbs -->
+                <div class="materials-diagram-container">
+                    <div class="material-orb" id="orb-game" style="left: 10%; top: 25%;">
+                        <div class="material-orb-inner">
+                            <span class="orb-title">GAME LAYER</span>
+                            <div class="orb-items">
+                                <span>Unity/Godot</span>
+                                <span>Card System</span>
+                                <span>Spatial Engine</span>
+                                <span>Event Logging</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="material-orb" id="orb-sensing" style="left: 35%; top: 20%;">
+                        <div class="material-orb-inner">
+                            <span class="orb-title">SENSING LAYER</span>
+                            <div class="orb-items">
+                                <span>Wearable APIs</span>
+                                <span>HRV Sensors</span>
+                                <span>Eye Tracking</span>
+                                <span>Response Timing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="material-orb" id="orb-algorithm" style="left: 60%; top: 25%;">
+                        <div class="material-orb-inner">
+                            <span class="orb-title">ALGORITHM LAYER</span>
+                            <div class="orb-items">
+                                <span>Pattern Mining</span>
+                                <span>Clustering</span>
+                                <span>Latency Analysis</span>
+                                <span>Anonymization</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="material-orb" id="orb-infra" style="left: 35%; top: 55%;">
+                        <div class="material-orb-inner">
+                            <span class="orb-title">COMMUNITY LAYER</span>
+                            <div class="orb-items">
+                                <span>Firebase/Supabase</span>
+                                <span>Anonymization</span>
+                                <span>Pattern Matching</span>
+                                <span>Resonance Map</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material Popups with Table Content -->
+                <div class="material-popup" id="popup-game">
+                    <h4>1. Game Layer — Materials & Tools</h4>
+                    <table class="material-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Tool/Material</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Game Engine</strong></td>
+                                <td>Unity / Godot</td>
+                                <td>Spatial navigation, event system</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Card System</strong></td>
+                                <td>Custom prefabs + JSON data</td>
+                                <td>Oracle card selection & arrangement</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Visual Style</strong></td>
+                                <td>2D pixel art / 3D low-poly</td>
+                                <td>Intentionally abstract aesthetic</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Event Logger</strong></td>
+                                <td>Custom C# / GDScript</td>
+                                <td>Choice sequence, timing, path recording</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Narrative Engine</strong></td>
+                                <td>Ink / Yarn Spinner</td>
+                                <td>Branching story management</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Audio</strong></td>
+                                <td>FMOD / Wwise</td>
+                                <td>Ambient soundscape, biofeedback sonification</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="material-popup" id="popup-sensing">
+                    <h4>2. Sensing Layer — Sensors & APIs</h4>
+                    <table class="material-table">
+                        <thead>
+                            <tr>
+                                <th>Sensor Type</th>
+                                <th>Hardware/API</th>
+                                <th>Data Captured</th>
+                                <th>Limitation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>HRV</strong></td>
+                                <td>Apple Watch, Fitbit, Garmin, Polar H10</td>
+                                <td>Heart rate variability as stress/relaxation context</td>
+                                <td>⚠️ API access restrictions, inconsistency between devices</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Eye Tracking</strong></td>
+                                <td>Tobii Eye Tracker, WebGazer.js</td>
+                                <td>Gaze duration, avoidance patterns, fixation points</td>
+                                <td>⚠️ Tobii = expensive; WebGazer = low accuracy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Response Latency</strong></td>
+                                <td>In-game timer (native)</td>
+                                <td>Hesitation time before choices</td>
+                                <td>✅ Fully controllable, high accuracy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Skin Conductance</strong></td>
+                                <td>Empatica E4, custom Arduino</td>
+                                <td>Arousal level (optional)</td>
+                                <td>⚠️ Expensive, requires calibration</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Facial Expression</strong></td>
+                                <td>MediaPipe Face Mesh</td>
+                                <td>Micro-expression detection (optional)</td>
+                                <td>⚠️ Privacy concerns, cultural bias</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="material-popup" id="popup-algorithm">
+                    <h4>3. Algorithm Layer</h4>
+                    <table class="material-table">
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Purpose</th>
+                                <th>Implementation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sequence Pattern Mining</strong></td>
+                                <td>Find recurring choice patterns</td>
+                                <td>PrefixSpan, GSP (Python: SPMF library)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Clustering</strong></td>
+                                <td>Group similar behavioral patterns</td>
+                                <td>K-means, Hierarchical, DBSCAN (scikit-learn)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Latency Analysis</strong></td>
+                                <td>Detect hesitation as conflict signal</td>
+                                <td>Statistical threshold (z-score from personal baseline)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Defense Mechanism Mapping</strong></td>
+                                <td>Match patterns to DMRS categories</td>
+                                <td>Rule-based + supervised ML (if labeled data available)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trigger Context Matching</strong></td>
+                                <td>Real-time wearable → trigger detection</td>
+                                <td>Sliding window + multi-signal correlation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anonymization</strong></td>
+                                <td>Privacy-preserving community sharing</td>
+                                <td>k-anonymity, differential privacy</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="material-popup" id="popup-infra">
+                    <h4>4. Community Layer — Infrastructure</h4>
+                    <table class="material-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Tool</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Backend</strong></td>
+                                <td>Firebase / Supabase / PostgreSQL</td>
+                                <td>User data, ending storage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Auth</strong></td>
+                                <td>Anonymous auth (Firebase)</td>
+                                <td>No personal identifiers required</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Matching Engine</strong></td>
+                                <td>Vector similarity (Pinecone / pgvector)</td>
+                                <td>Pattern-based ending matching</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Visualization</strong></td>
+                                <td>D3.js / Three.js</td>
+                                <td>Community resonance map</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Privacy Layer</strong></td>
+                                <td>Custom anonymization pipeline</td>
+                                <td>Strip identifiers, aggregate data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Technical Limitations -->
+                <div class="content-block" style="margin-top: 60px;">
+                    <h3>Honest Technical Limitations</h3>
+                    <div class="limitations-list">
+                        <div class="limitation-item">
+                            <span class="limitation-number">1</span>
+                            <p><strong>API Fragmentation</strong> across wearable devices — each brand has different data formats and access permissions</p>
+                        </div>
+                        <div class="limitation-item">
+                            <span class="limitation-number">2</span>
+                            <p>Consumer-grade HRV sensors have <strong>lower accuracy compared to medical-grade</strong> devices</p>
+                        </div>
+                        <div class="limitation-item">
+                            <span class="limitation-number">3</span>
+                            <p><strong>Validation gap</strong> — difficulty obtaining clinical evidence that card choices actually reflect defense mechanisms</p>
+                        </div>
+                        <div class="limitation-item">
+                            <span class="limitation-number">4</span>
+                            <p><strong>Cold start problem</strong> — first-time players lack pattern data</p>
+                        </div>
+                        <div class="limitation-item">
+                            <span class="limitation-number">5</span>
+                            <p><strong>Increased user friction</strong> when wearables are required</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block highlight-block">
+                    <h3>Strategy</h3>
+                    <p>The core game experience is designed to <strong>work without wearables</strong>, with sensors added as progressive enhancement. Frame as <em>"pattern reflection"</em> rather than clinical diagnosis to reduce validation burden.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section J: Research / Bibliography -->
+        <section id="research" class="section">
+            <div class="section-header">
+                <span class="section-number">X</span>
+                <span class="section-symbol">✦</span>
+            </div>
+            <h2 class="section-title">Research / Bibliography</h2>
+            <p class="section-subtitle">Research / References</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                <div class="bibliography-list">
+                    
+                    <!-- Category: Defense Mechanisms & Emotion Theory -->
+                    <div class="bib-category">
+                        <h3 class="bib-category-title">Defense Mechanisms & Emotion Theory</h3>
+                        
+                        <div class="bib-item">
+                            <a href="https://psycnet.apa.org/record/1977-10446-000" target="_blank" class="bib-title">Ego Mechanisms of Defense: A Guide for Clinicians and Researchers</a>
+                            <div class="bib-author">George Vaillant</div>
+                            <p class="bib-desc">A classic study that reorganizes defense mechanisms into a maturity spectrum and empirically demonstrates that defense patterns are significantly linked to mental health and adaptation, serving as the theoretical foundation for this game's "defense mechanism journey" structure.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://www.routledge.com/The-Ego-and-the-Mechanisms-of-Defence/Freud/p/book/9781855750388" target="_blank" class="bib-title">The Ego and the Mechanisms of Defense</a>
+                            <div class="bib-author">Anna Freud</div>
+                            <p class="bib-desc">The origin of defense mechanism concepts, explaining various defense types such as repression, projection, and rationalization through narratives and cases, providing archetypal patterns to reference when designing card and room structures.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/theory-of-constructed-emotion-an-active-inference-account-of-interoception-and-categorization/55A9D5AEE49168C1B0CD81F879582BBD" target="_blank" class="bib-title">The Theory of Constructed Emotion / How Emotions Are Made</a>
+                            <div class="bib-author">Lisa Feldman Barrett</div>
+                            <p class="bib-desc">A theory that emotions are not fixed circuits but are constructed within concepts and contexts. Critiques Affective Computing's attempt to "read" emotions, and justifies this project's approach of "emotional technology as self-construction and re-narrativization."</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://psycnet.apa.org/record/1994-25069-001" target="_blank" class="bib-title">Ego mechanisms of defense and personality psychopathology</a>
+                            <div class="bib-author">George Vaillant (Journal of Abnormal Psychology)</div>
+                            <p class="bib-desc">Presents data showing that defense styles are useful as a diagnostic axis and that reduction of immature defenses and increase of mature defenses are linked to therapeutic change, supporting how this experience can contribute to "defense awareness as a therapeutic precondition."</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://www.nature.com/articles/s41467-023-40867-0" target="_blank" class="bib-title">A shared structure for emotion experiences from narratives, videos, and everyday life</a>
+                            <div class="bib-author">Han et al.</div>
+                            <p class="bib-desc">Analyzes emotional experiences from narratives, videos, and daily reports, showing that common dimensional structures exist across different contexts. This serves as evidence that the project's "ending/defense pattern archive" is not purely subjective chaos, but can design resonance along loose emotional dimensions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Category: Ritual & Compassion-Driven Interaction -->
+                    <div class="bib-category">
+                        <h3 class="bib-category-title">Ritual & Compassion-Driven Interaction</h3>
+
+                        <div class="bib-item">
+                            <a href="https://dl.acm.org/doi/10.1145/3374920.3374947" target="_blank" class="bib-title">Designing With Ritual Interaction</a>
+                            <div class="bib-author">Mah, Loke, Hespanhol (TEI '20)</div>
+                            <p class="bib-desc">Through interactive art inspired by Buddhist rituals, this work demonstrates that "ritual UX" using repetition, gestures, and sequences as design elements can enhance empathy and connection, providing a direct reference for the oracle card loop and white room ritual structure design.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://opus.lib.uts.edu.au/handle/10453/164107" target="_blank" class="bib-title">Exploring Compassion-Driven Interaction</a>
+                            <div class="bib-author">Kristina Mah (Ph.D. Dissertation)</div>
+                            <p class="bib-desc">Connects Buddhist compassion concepts with interactive systems, proposing a methodology for designing interactions centered on emotional care and relationships rather than prediction and efficiency, aligning well with the "resonance-centered emotional technology" framework.</p>
+                        </div>
+                    </div>
+
+                    <!-- Category: Collective Emotion & Social Sharing -->
+                    <div class="bib-category">
+                        <h3 class="bib-category-title">Collective Emotion & Social Sharing</h3>
+
+                        <div class="bib-item">
+                            <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0022207" target="_blank" class="bib-title">Collective Emotions Online and Their Influence on Community Life</a>
+                            <div class="bib-author">Chmiel et al.</div>
+                            <p class="bib-desc">A study analyzing the formation and propagation of collective emotions in large-scale online texts, which can be used to explain the social significance of the anonymous ending archive and the "shared defense pattern network."</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://www.mckinsey.com/about-us/new-at-mckinsey-blog/the-emotion-archive-finding-global-empathy-in-a-challenging-time" target="_blank" class="bib-title">The Emotion Archive: Finding Global Empathy in a Challenging Time</a>
+                            <div class="bib-author">McKinsey</div>
+                            <p class="bib-desc">A project that tags and visualizes emotion diaries collected from multiple cities. This is a design/research precedent directly connected to the ending archive idea of "accumulating anonymous emotional narratives into a database and exploring them interactively."</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6085905/" target="_blank" class="bib-title">Crowd-sourced Cognitive Reappraisal (Koko RCT Studies)</a>
+                            <div class="bib-author">Koko Research Team</div>
+                            <p class="bib-desc">Shows that the structure where other users provide reinterpretation comments on anonymous emotional posts is effective in reducing depressive symptoms, suggesting the potential of the Stage 2 Social Sharing Layer where "others respond to my defense pattern narratives."</p>
+                        </div>
+                    </div>
+
+                    <!-- Category: Game-Based Mental Health Interventions -->
+                    <div class="bib-category">
+                        <h3 class="bib-category-title">Game-Based Mental Health Interventions</h3>
+
+                        <div class="bib-item">
+                            <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2021.700684/full" target="_blank" class="bib-title">The Development of Game-Based Digital Mental Health Interventions: Bridging the Paradigms of Health Care and Entertainment</a>
+                            <div class="bib-author">Lukka & Palva</div>
+                            <p class="bib-desc">A paper that outlines how mental health games should balance between therapeutic paradigms and entertainment design. This theoretically explains how this RPG occupies a third position—neither a "diagnostic app" nor a "pure game"—as a hybrid tool of emotional technology and play.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://dl.acm.org/doi/10.1145/3544548.3581051" target="_blank" class="bib-title">ARCADIA: A Gamified Mixed Reality System for Emotional Regulation and Self-Compassion</a>
+                            <div class="bib-author">ARCADIA Research Team</div>
+                            <p class="bib-desc">A system combining MR and game mechanics for self-compassion and emotional regulation. Rather than scoring emotions, it translates them into space, symbols, and tasks to practice regulation through play experience—directly resonating with the approach of translating defense mechanisms into rooms, cards, and narratives.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://games.jmir.org/2021/3/e27953" target="_blank" class="bib-title">Game Design in Mental Health Care: Case Study–Based Framework for Integrating Game Design Into Therapeutic Content</a>
+                            <div class="bib-author">JMIR Games</div>
+                            <p class="bib-desc">Analyzes multiple mental health game cases and proposes a design framework that maintains gameplay while not losing therapeutic goals. This serves as a practical guide for how this project's dual-loop structure (therapy loop + game loop) should be constructed.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://www.liebertpub.com/doi/10.1089/cyber.2014.0195" target="_blank" class="bib-title">The effects of customization on motivation in an extended study with a massively multiplayer online roleplaying game</a>
+                            <div class="bib-author">Turkay & Adinolf (Cyberpsychology, Behavior, and Social Networking)</div>
+                            <p class="bib-desc">Empirical research showing that in-game customization enhances self-projection and immersion. As evidence that player choices are not merely game mechanisms but psychological self-expression, this supports the hypothesis that card selection = self-projection.</p>
+                        </div>
+                    </div>
+
+                    <!-- Category: Critical Play & Emotional Design -->
+                    <div class="bib-category">
+                        <h3 class="bib-category-title">Critical Play & Emotional Design</h3>
+
+                        <div class="bib-item">
+                            <a href="https://mitpress.mit.edu/9780262514880/how-games-move-us/" target="_blank" class="bib-title">How Games Move Us: Emotion by Design</a>
+                            <div class="bib-author">Katherine Isbister (MIT Press)</div>
+                            <p class="bib-desc">Design principles for how games evoke and explore emotions. Analyzes how choices, avatars, and narrative structures shape emotional experiences. A design framework to reference when designing games as therapeutic tools.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://mitpress.mit.edu/9780262518659/critical-play/" target="_blank" class="bib-title">Critical Play: Radical Game Design</a>
+                            <div class="bib-author">Mary Flanagan (MIT Press)</div>
+                            <p class="bib-desc">The concept of "Critical Play" using games as tools for social/psychological critique. Provides the theoretical foundation that games can trigger reflection and change beyond mere entertainment, directly connecting to this project's Critical Design approach.</p>
+                        </div>
+                    </div>
+
+                    <!-- Category: Digital Mental Health & Projective Tools -->
+                    <div class="bib-category">
+                        <h3 class="bib-category-title">Digital Mental Health & Projective Tools</h3>
+
+                        <div class="bib-item">
+                            <a href="https://www.nature.com/articles/s41746-019-0166-8" target="_blank" class="bib-title">Chatbots in the fight against the COVID-19 mental health crisis</a>
+                            <div class="bib-author">Miner et al. (NPJ Digital Medicine)</div>
+                            <p class="bib-desc">The possibilities and limitations of digital mental health tools. Cannot replace professional treatment but can serve as a "precondition" role by increasing accessibility. This provides grounds for positioning this project as "self-awareness rather than diagnosis."</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://psycnet.apa.org/record/1944-00296-000" target="_blank" class="bib-title">Thematic Apperception Test Manual</a>
+                            <div class="bib-author">Henry A. Murray (Harvard University Press)</div>
+                            <p class="bib-desc">The principles of TAT (Thematic Apperception Test)—exploring the unconscious through responses to ambiguous images. As the classical basis for projective tools, this explains how the project's abstract card system induces psychological projection.</p>
+                        </div>
+
+                        <div class="bib-item">
+                            <a href="https://www.sciencedirect.com/science/article/abs/pii/S0272494412000480" target="_blank" class="bib-title">Therapeutic Landscapes / Healing by Design</a>
+                            <div class="bib-author">Healing Environments Literature</div>
+                            <p class="bib-desc">Research showing that open and flexible spaces in mental health facilities and healing gardens contribute to emotional stability and self-disclosure supports the attempt to design the white room and its surrounding open spaces as "environmental infrastructure for emotional work."</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section K: Data Sources -->
+        <section id="sources" class="section">
+            <div class="section-header">
+                <span class="section-number">XI</span>
+                <span class="section-symbol">◇</span>
+            </div>
+            <h2 class="section-title">Data Sources</h2>
+            <p class="section-subtitle">Data Sources</p>
+            <div class="divider"></div>
+            <div class="section-content">
+                
+                <!-- Intro Text -->
+                <div class="content-block" style="margin-bottom: 60px;">
+                    <p>This project is designed around <strong>internally-generated qualitative data</strong>, minimizing dependence on external commercial datasets. Core data includes player choices and story-building, narrative branch records, play logs, anonymous ending texts, and optionally, consented sensor data such as heart rate variability, response time, and gaze patterns.</p>
+                    <p style="margin-top: 20px;">This data is used solely as material for individuals to re-narrativize their own defense patterns and resonate with others who share similar vulnerabilities through an anonymous archive—commercial use or third-party provision is not intended.</p>
+                </div>
+
+                <!-- Orbit Diagram -->
+                <div class="data-orbit-container">
+                    <!-- Title -->
+                    <div class="data-orbit-center">
+                        <h3>Data Sources</h3>
+                        <p>Architecture & Political Context</p>
+                        <p style="margin-top: 5px; font-size: 8px; opacity: 0.4;">DATA SOURCE MAP</p>
+                    </div>
+
+                    <!-- Orbit Rings -->
+                    <div class="data-orbit-ring outer"></div>
+                    <div class="data-orbit-ring inner"></div>
+
+                    <!-- Political Spectrum Label -->
+                    <span class="spectrum-label-float" style="top: 28%; left: 32%;">POLITICAL SPECTRUM</span>
+
+                    <!-- Center Node: User Interpretation Sovereignty -->
+                    <div class="center-node">
+                        <div class="data-node-bubble">
+                            <span class="node-title">USER<br>INTERPRETATION<br>SOVEREIGNTY</span>
+                        </div>
+                    </div>
+
+                    <!-- Outer Orbit Nodes (6 categories around the edge) -->
+                    
+                    <!-- THEORETICAL - top left -->
+                    <div class="data-node" style="width: 110px; height: 110px; top: 5%; left: 15%;">
+                        <div class="data-node-bubble beige">
+                            <span class="node-title">THEORETICAL</span>
+                            <span class="node-items">DMRS Literature<br>Defense Mechanism<br>Taxonomies</span>
+                        </div>
+                    </div>
+
+                    <!-- BEHAVIORAL - top right -->
+                    <div class="data-node" style="width: 100px; height: 100px; top: 8%; right: 12%;">
+                        <div class="data-node-bubble brown">
+                            <span class="node-title">BEHAVIORAL</span>
+                            <span class="node-items">Self-generated<br>Game interactions<br>Player choices</span>
+                        </div>
+                    </div>
+
+                    <!-- PHYSIOLOGICAL - right -->
+                    <div class="data-node" style="width: 95px; height: 95px; top: 35%; right: 3%;">
+                        <div class="data-node-bubble brown">
+                            <span class="node-title">PHYSIOLOGICAL</span>
+                            <span class="node-items">Wearable APIs<br>HRV databases<br>Biosignal norms</span>
+                        </div>
+                    </div>
+
+                    <!-- COMMUNITY - bottom right -->
+                    <div class="data-node" style="width: 90px; height: 90px; bottom: 18%; right: 15%;">
+                        <div class="data-node-bubble teal">
+                            <span class="node-title">COMMUNITY</span>
+                            <span class="node-items">User-contributed<br>endings</span>
+                        </div>
+                    </div>
+
+                    <!-- PRECEDENT - bottom left -->
+                    <div class="data-node" style="width: 95px; height: 95px; bottom: 8%; left: 8%;">
+                        <div class="data-node-bubble gray">
+                            <span class="node-title">PRECEDENT</span>
+                            <span class="node-items">Koko dataset<br>Co-Star patterns</span>
+                        </div>
+                    </div>
+
+                    <!-- CONTEXTUAL - left -->
+                    <div class="data-node" style="width: 85px; height: 85px; top: 42%; left: 0%;">
+                        <div class="data-node-bubble gray">
+                            <span class="node-title">CONTEXTUAL</span>
+                            <span class="node-items">Calendar/Location<br>Environmental</span>
+                        </div>
+                    </div>
+
+                    <!-- Inner Orbit Nodes (Political Spectrum - 3 nodes) -->
+
+                    <!-- PLATFORM APIS - red, left side of inner orbit -->
+                    <div class="data-node" style="width: 90px; height: 90px; top: 22%; left: 25%;">
+                        <div class="data-node-bubble red">
+                            <span class="node-title">PLATFORM APIS</span>
+                            <span class="node-items">corporate control<br>opacity<br>access gap</span>
+                        </div>
+                    </div>
+
+                    <!-- CLINICAL LIT - yellow, right side of inner orbit -->
+                    <div class="data-node" style="width: 85px; height: 85px; top: 32%; right: 22%;">
+                        <div class="data-node-bubble yellow">
+                            <span class="node-title">CLINICAL LIT.</span>
+                            <span class="node-items">Western bias<br>historical<br>baggage</span>
+                        </div>
+                    </div>
+
+                    <!-- SELF-GENERATED - green, bottom of inner orbit -->
+                    <div class="data-node" style="width: 95px; height: 95px; bottom: 28%; left: 50%; transform: translateX(-50%);">
+                        <div class="data-node-bubble green">
+                            <span class="node-title">SELF-GENERATED</span>
+                            <span class="node-items">design bias but<br>user-controlled</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Smooth scroll to hash on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                }
+            }
+        });
+
+        // Update active state in side nav
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.side-nav a');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-50% 0px -50% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`.side-nav a[href="#${entry.target.id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Design Methods popup interaction
+        const popupTriggers = document.querySelectorAll('.popup-trigger');
+        
+        popupTriggers.forEach(trigger => {
+            trigger.addEventListener('mouseenter', () => {
+                const popupId = trigger.dataset.popup;
+                const popup = document.getElementById(`popup-${popupId}`);
+                if (popup) {
+                    popup.classList.add('active');
+                }
+            });
+            
+            trigger.addEventListener('mouseleave', () => {
+                const popupId = trigger.dataset.popup;
+                const popup = document.getElementById(`popup-${popupId}`);
+                if (popup) {
+                    popup.classList.remove('active');
+                }
+            });
+        });
+
+        // Carousel functionality
+        const carousels = {
+            game: { current: 0, total: 6 },
+            flow: { current: 0, total: 4 }
+        };
+
+        function initCarousels() {
+            // Initialize game carousel dots
+            const gameDots = document.getElementById('gameDots');
+            for (let i = 0; i < carousels.game.total; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide('game', i);
+                gameDots.appendChild(dot);
+            }
+
+            // Initialize flow carousel dots
+            const flowDots = document.getElementById('flowDots');
+            for (let i = 0; i < carousels.flow.total; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide('flow', i);
+                flowDots.appendChild(dot);
+            }
+
+            updateCarousel('game');
+            updateCarousel('flow');
+        }
+
+        function moveCarousel(type, direction) {
+            const carousel = carousels[type];
+            carousel.current += direction;
+            
+            if (carousel.current < 0) carousel.current = carousel.total - 1;
+            if (carousel.current >= carousel.total) carousel.current = 0;
+            
+            updateCarousel(type);
+        }
+
+        function goToSlide(type, index) {
+            carousels[type].current = index;
+            updateCarousel(type);
+        }
+
+        function updateCarousel(type) {
+            const carousel = carousels[type];
+            const containerId = type === 'game' ? 'gameCarousel' : 'flowCarousel';
+            const dotsId = type === 'game' ? 'gameDots' : 'flowDots';
+            
+            const container = document.getElementById(containerId);
+            const cards = container.querySelectorAll('.carousel-card');
+            const dots = document.getElementById(dotsId).querySelectorAll('.carousel-dot');
+            
+            cards.forEach((card, index) => {
+                card.classList.remove('active', 'prev', 'next', 'far-prev', 'far-next');
+                
+                const diff = index - carousel.current;
+                
+                if (diff === 0) {
+                    card.classList.add('active');
+                } else if (diff === -1 || (carousel.current === 0 && index === carousel.total - 1)) {
+                    card.classList.add('prev');
+                } else if (diff === 1 || (carousel.current === carousel.total - 1 && index === 0)) {
+                    card.classList.add('next');
+                } else if (diff < -1) {
+                    card.classList.add('far-prev');
+                } else if (diff > 1) {
+                    card.classList.add('far-next');
+                }
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === carousel.current);
+            });
+        }
+
+        // Initialize carousels on page load
+        initCarousels();
+
+        // Data orb hover interactions
+        const orbMappings = {
+            'orb-behavioral': 'popup-behavioral',
+            'orb-biosignal': 'popup-biosignal',
+            'orb-selfdefined': 'popup-selfdefined',
+            'orb-community': 'popup-community'
+        };
+
+        Object.keys(orbMappings).forEach(orbId => {
+            const orb = document.getElementById(orbId);
+            const popup = document.getElementById(orbMappings[orbId]);
+            
+            if (orb && popup) {
+                orb.addEventListener('mouseenter', () => {
+                    popup.classList.add('active');
+                });
+                
+                orb.addEventListener('mouseleave', () => {
+                    popup.classList.remove('active');
+                });
+            }
+        });
+
+        // Materials orb hover interactions
+        const materialMappings = {
+            'orb-game': 'popup-game',
+            'orb-sensing': 'popup-sensing',
+            'orb-algorithm': 'popup-algorithm',
+            'orb-infra': 'popup-infra'
+        };
+
+        Object.keys(materialMappings).forEach(orbId => {
+            const orb = document.getElementById(orbId);
+            const popup = document.getElementById(materialMappings[orbId]);
+            
+            if (orb && popup) {
+                orb.addEventListener('mouseenter', () => {
+                    popup.classList.add('active');
+                });
+                
+                orb.addEventListener('mouseleave', () => {
+                    popup.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

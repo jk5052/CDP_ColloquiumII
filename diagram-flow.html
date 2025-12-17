@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Flow Diagram</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cardo', serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        #diagram {
+            width: 100%;
+            height: 100%;
+        }
+
+        .node-group {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .node-group:hover {
+            transform: scale(1.05);
+        }
+
+        .node-circle {
+            transition: all 0.3s ease;
+        }
+
+        .node-group:hover .node-circle {
+            stroke-width: 2px;
+        }
+
+        .node-label {
+            font-family: 'Cardo', serif;
+            font-size: 11px;
+            fill: #fff;
+            text-anchor: middle;
+            pointer-events: none;
+        }
+
+        .node-sublabel {
+            font-family: 'Cardo', serif;
+            font-size: 8px;
+            fill: rgba(255,255,255,0.6);
+            text-anchor: middle;
+            pointer-events: none;
+        }
+
+        .connection-line {
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 1;
+            fill: none;
+        }
+
+        .flow-arrow {
+            fill: rgba(255, 255, 255, 0.5);
+        }
+
+        .center-gear {
+            transform-origin: center;
+        }
+
+        .tooltip {
+            position: absolute;
+            padding: 12px 16px;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 12px;
+            color: #fff;
+            max-width: 250px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 100;
+            line-height: 1.6;
+        }
+
+        .tooltip.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg id="diagram"></svg>
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        const svg = d3.select("#diagram");
+        const container = document.querySelector('.container');
+        const tooltip = document.getElementById('tooltip');
+
+        let width, height, centerX, centerY;
+
+        function updateDimensions() {
+            width = container.clientWidth;
+            height = container.clientHeight;
+            centerX = width / 2;
+            centerY = height / 2;
+            svg.attr("width", width).attr("height", height);
+        }
+        updateDimensions();
+        window.addEventListener('resize', () => {
+            updateDimensions();
+            draw();
+        });
+
+        // Node data
+        const nodes = [
+            {
+                id: 'play',
+                label: 'PLAY',
+                sublabel: 'Choice · Card · Space',
+                description: 'Story creation through choices and cards, spatial exploration, response time, gaze, HRV data collection',
+                color: '#4a9eff',
+                angle: -90,
+                radius: 0,
+                isCenter: true
+            },
+            {
+                id: 'pattern',
+                label: 'PATTERN',
+                sublabel: 'Clustering',
+                description: 'Behavioral sequence clustering → Defense mechanism pattern presentation',
+                color: '#9ecae1',
+                angle: 0,
+                radius: 150
+            },
+            {
+                id: 'selfdefine',
+                label: 'SELF-DEFINE',
+                sublabel: 'Core',
+                description: 'Player directly selects/combines "my trigger moments" (algorithm suggestion ≠ final decision)',
+                color: '#c6dbef',
+                angle: 90,
+                radius: 150,
+                isKey: true
+            },
+            {
+                id: 'wearable',
+                label: 'WEARABLE',
+                sublabel: 'Real-time Awareness',
+                description: 'Real-time awareness notifications based on self-defined triggers',
+                color: '#8b2323',
+                angle: 150,
+                radius: 200
+            },
+            {
+                id: 'community',
+                label: 'COMMUNITY',
+                sublabel: 'Resonance Map',
+                description: 'Anonymous ending/pattern sharing, resonance map',
+                color: '#8b2323',
+                angle: 30,
+                radius: 200
+            }
+        ];
+
+        // Satellite nodes for PLAY
+        const satellites = [
+            { label: 'Choice', angle: -150, radius: 100 },
+            { label: 'Card', angle: -120, radius: 110 },
+            { label: 'Space', angle: -90, radius: 120 },
+            { label: 'Response Time', angle: -60, radius: 110 },
+            { label: 'Gaze', angle: -30, radius: 100 },
+            { label: 'HRV', angle: -10, radius: 90 }
+        ];
+
+        // Gear generator
+        function gear({teeth, radius, annulus = false, toothRadius, holeRadius}) {
+            const n = teeth;
+            let r2 = Math.abs(radius);
+            let r0 = r2 - toothRadius;
+            let r1 = r2 + toothRadius;
+            let r3 = holeRadius;
+            if (annulus) { r3 = r0; r0 = r1; r1 = r3; r3 = r2 + toothRadius * 3; }
+            const da = Math.PI / n;
+            let a0 = -Math.PI / 2 + (annulus ? Math.PI / n : 0);
+            const path = ["M", r0 * Math.cos(a0), ",", r0 * Math.sin(a0)];
+            let i = -1;
+            while (++i < n) {
+                path.push(
+                    "A", r0, ",", r0, " 0 0,1 ", r0 * Math.cos(a0 += da), ",", r0 * Math.sin(a0),
+                    "L", r2 * Math.cos(a0), ",", r2 * Math.sin(a0),
+                    "L", r1 * Math.cos(a0 += da / 3), ",", r1 * Math.sin(a0),
+                    "A", r1, ",", r1, " 0 0,1 ", r1 * Math.cos(a0 += da / 3), ",", r1 * Math.sin(a0),
+                    "L", r2 * Math.cos(a0 += da / 3), ",", r2 * Math.sin(a0),
+                    "L", r0 * Math.cos(a0), ",", r0 * Math.sin(a0)
+                );
+            }
+            path.push("M0,", -r3, "A", r3, ",", r3, " 0 0,0 0,", r3, "A", r3, ",", r3, " 0 0,0 0,", -r3, "Z");
+            return path.join("");
+        }
+
+        let gearAngle = 0;
+        let mainGroup;
+
+        function draw() {
+            svg.selectAll("*").remove();
+
+            // Main group
+            mainGroup = svg.append("g")
+                .attr("transform", `translate(${centerX}, ${centerY})`);
+
+            // Draw outer ring gear (annulus)
+            mainGroup.append("path")
+                .attr("class", "outer-gear")
+                .attr("d", gear({teeth: 60, radius: 220, annulus: true, toothRadius: 4, holeRadius: 10}))
+                .attr("fill", "none")
+                .attr("stroke", "rgba(255,255,255,0.1)")
+                .attr("stroke-width", 1);
+
+            // Draw connections first (behind nodes)
+            const connections = [
+                { from: 'play', to: 'pattern' },
+                { from: 'pattern', to: 'selfdefine' },
+                { from: 'selfdefine', to: 'wearable' },
+                { from: 'selfdefine', to: 'community' }
+            ];
+
+            connections.forEach(conn => {
+                const fromNode = nodes.find(n => n.id === conn.from);
+                const toNode = nodes.find(n => n.id === conn.to);
+                
+                const fromX = fromNode.isCenter ? 0 : Math.cos((fromNode.angle - 90) * Math.PI / 180) * fromNode.radius;
+                const fromY = fromNode.isCenter ? 0 : Math.sin((fromNode.angle - 90) * Math.PI / 180) * fromNode.radius;
+                const toX = Math.cos((toNode.angle - 90) * Math.PI / 180) * toNode.radius;
+                const toY = Math.sin((toNode.angle - 90) * Math.PI / 180) * toNode.radius;
+
+                mainGroup.append("line")
+                    .attr("class", "connection-line")
+                    .attr("x1", fromX)
+                    .attr("y1", fromY)
+                    .attr("x2", toX)
+                    .attr("y2", toY);
+            });
+
+            // Draw satellite connections
+            satellites.forEach(sat => {
+                const x = Math.cos((sat.angle - 90) * Math.PI / 180) * sat.radius;
+                const y = Math.sin((sat.angle - 90) * Math.PI / 180) * sat.radius;
+                
+                mainGroup.append("line")
+                    .attr("class", "connection-line")
+                    .attr("x1", 0)
+                    .attr("y1", 0)
+                    .attr("x2", x)
+                    .attr("y2", y)
+                    .attr("stroke", "rgba(255,255,255,0.15)");
+            });
+
+            // Draw satellites
+            satellites.forEach(sat => {
+                const x = Math.cos((sat.angle - 90) * Math.PI / 180) * sat.radius;
+                const y = Math.sin((sat.angle - 90) * Math.PI / 180) * sat.radius;
+                
+                const g = mainGroup.append("g")
+                    .attr("transform", `translate(${x}, ${y})`);
+                
+                g.append("circle")
+                    .attr("r", 25)
+                    .attr("fill", "transparent")
+                    .attr("stroke", "rgba(255,255,255,0.3)")
+                    .attr("stroke-width", 1);
+                
+                g.append("text")
+                    .attr("class", "node-sublabel")
+                    .attr("y", 4)
+                    .text(sat.label);
+            });
+
+            // Draw center gear (PLAY)
+            const centerGearGroup = mainGroup.append("g")
+                .attr("class", "center-gear");
+
+            centerGearGroup.append("path")
+                .attr("d", gear({teeth: 20, radius: 50, toothRadius: 5, holeRadius: 15}))
+                .attr("fill", "rgba(74, 158, 255, 0.2)")
+                .attr("stroke", "#4a9eff")
+                .attr("stroke-width", 1);
+
+            centerGearGroup.append("text")
+                .attr("class", "node-label")
+                .attr("y", -5)
+                .attr("font-size", "14px")
+                .text("PLAY");
+
+            centerGearGroup.append("text")
+                .attr("class", "node-sublabel")
+                .attr("y", 12)
+                .text("Choice · Card · Space");
+
+            // Draw other nodes
+            nodes.filter(n => !n.isCenter).forEach(node => {
+                const x = Math.cos((node.angle - 90) * Math.PI / 180) * node.radius;
+                const y = Math.sin((node.angle - 90) * Math.PI / 180) * node.radius;
+                
+                const g = mainGroup.append("g")
+                    .attr("class", "node-group")
+                    .attr("transform", `translate(${x}, ${y})`)
+                    .on("mouseenter", (event) => showTooltip(event, node))
+                    .on("mouseleave", hideTooltip);
+
+                const size = node.isKey ? 50 : 40;
+
+                if (node.isKey) {
+                    // Special styling for SELF-DEFINE (key node)
+                    g.append("path")
+                        .attr("d", gear({teeth: 12, radius: size, toothRadius: 4, holeRadius: 12}))
+                        .attr("class", "node-circle")
+                        .attr("fill", `rgba(198, 219, 239, 0.15)`)
+                        .attr("stroke", node.color)
+                        .attr("stroke-width", 2);
+                    
+                    g.append("text")
+                        .attr("class", "node-label")
+                        .attr("y", -8)
+                        .attr("font-size", "11px")
+                        .text(node.label);
+                    
+                    g.append("text")
+                        .attr("class", "node-sublabel")
+                        .attr("y", 8)
+                        .attr("fill", "#c6dbef")
+                        .text("← " + node.sublabel);
+                } else {
+                    g.append("circle")
+                        .attr("class", "node-circle")
+                        .attr("r", size)
+                        .attr("fill", node.id.includes('wearable') || node.id.includes('community') 
+                            ? "rgba(139, 35, 35, 0.2)" 
+                            : "rgba(158, 202, 225, 0.15)")
+                        .attr("stroke", node.color)
+                        .attr("stroke-width", 1);
+
+                    g.append("text")
+                        .attr("class", "node-label")
+                        .attr("y", -5)
+                        .text(node.label);
+
+                    g.append("text")
+                        .attr("class", "node-sublabel")
+                        .attr("y", 12)
+                        .text(node.sublabel);
+                }
+            });
+
+            // Flow arrows
+            const arrowData = [
+                { from: 'play', to: 'pattern', label: '>' },
+                { from: 'pattern', to: 'selfdefine', label: '↓' },
+                { from: 'selfdefine', to: 'wearable', label: '1.' },
+                { from: 'selfdefine', to: 'community', label: '2.' }
+            ];
+        }
+
+        function showTooltip(event, node) {
+            tooltip.innerHTML = `<strong>${node.label}</strong><br>${node.description}`;
+            tooltip.style.left = (event.pageX + 15) + 'px';
+            tooltip.style.top = (event.pageY - 10) + 'px';
+            tooltip.classList.add('visible');
+        }
+
+        function hideTooltip() {
+            tooltip.classList.remove('visible');
+        }
+
+        // Animation
+        function animate() {
+            gearAngle += 0.3;
+            if (mainGroup) {
+                mainGroup.select(".center-gear")
+                    .attr("transform", `rotate(${gearAngle})`);
+                
+                mainGroup.select(".outer-gear")
+                    .attr("transform", `rotate(${-gearAngle * 0.3})`);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        draw();
+        animate();
+    </script>
+</body>
+</html>

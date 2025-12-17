@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDP Colloquium II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cardo', serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover {
+            border-color: #fff;
+        }
+
+        .main-content {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 400px;
+            line-height: 1.8;
+            margin: 0 auto 40px;
+        }
+
+        .enter-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .enter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        .cards-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .cards-container:active {
+            cursor: grabbing;
+        }
+
+        .card-ring {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.1s ease-out;
+        }
+
+        .card {
+            position: absolute;
+            width: 120px;
+            height: 180px;
+            background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform-origin: bottom center;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.03) 0%, transparent 70%);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-30px) scale(1.1) !important;
+            z-index: 100 !important;
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Rotation hint */
+        .rotation-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+            letter-spacing: 2px;
+            animation: hintPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .card-number {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.4);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+
+        .card-symbol {
+            font-size: 36px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .card-title {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+        }
+
+        .card-corner {
+            position: absolute;
+            font-size: 8px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .card-corner.top-right {
+            top: 10px;
+            right: 10px;
+        }
+
+        .card-corner.bottom-left {
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .card-corner.bottom-right {
+            bottom: 10px;
+            right: 10px;
+        }
+
+        /* Noise texture overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Spotlight / Lighthouse effect */
+        .spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .spotlight-beam {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            width: 300px;
+            height: 150%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.05) 30%,
+                transparent 100%
+            );
+            transform-origin: top center;
+            animation: searchBeam 12s ease-in-out infinite;
+            filter: blur(20px);
+        }
+
+        .spotlight-beam::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            filter: blur(10px);
+        }
+
+        @keyframes searchBeam {
+            0% {
+                transform: translateX(-50%) rotate(-45deg);
+                opacity: 0.6;
+            }
+            25% {
+                transform: translateX(-50%) rotate(15deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateX(-50%) rotate(45deg);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translateX(-50%) rotate(-15deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateX(-50%) rotate(-45deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* Red thread canvas */
+        .red-thread-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Spotlight effect -->
+    <div class="spotlight">
+        <div class="spotlight-beam"></div>
+    </div>
+
+    <!-- Red thread background -->
+    <canvas class="red-thread-canvas" id="redThreadCanvas"></canvas>
+
+    <header class="header">
+        <div class="logo">✦</div>
+        <nav class="nav">
+            <a href="#">About</a>
+            <a href="#">Enter</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1 class="title">Draw Your Card</h1>
+        <p class="subtitle">
+            Explore the fragments of a computational design project. 
+            Each card reveals a different dimension of inquiry.
+        </p>
+    </main>
+
+    <div class="cards-container" id="cardsContainer">
+        <div class="card-ring" id="cardRing">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+        <span class="rotation-hint">← DRAG TO ROTATE →</span>
+    </div>
+
+    <script>
+        const cards = [
+            { id: 'a', number: 'I', symbol: '◯', title: 'Hypothesis', section: 'hypothesis' },
+            { id: 'b', number: 'II', symbol: '△', title: 'Project', section: 'project' },
+            { id: 'c', number: 'III', symbol: '⬡', title: 'Computational', section: 'computational' },
+            { id: 'd', number: 'IV', symbol: '◈', title: 'Design Methods', section: 'design' },
+            { id: 'e', number: 'V', symbol: '☽', title: 'Precedents', section: 'precedents' },
+            { id: 'f', number: 'VI', symbol: '✧', title: 'Proof', section: 'proof' },
+            { id: 'g', number: 'VII', symbol: '◎', title: 'Audience', section: 'audience' },
+            { id: 'h', number: 'VIII', symbol: '▣', title: 'Data', section: 'data' },
+            { id: 'i', number: 'IX', symbol: '⟡', title: 'Materials', section: 'materials' },
+            { id: 'j', number: 'X', symbol: '✦', title: 'Research', section: 'research' },
+            { id: 'k', number: 'XI', symbol: '◇', title: 'Sources', section: 'sources' }
+        ];
+
+        const container = document.getElementById('cardsContainer');
+        const cardRing = document.getElementById('cardRing');
+        const totalCards = cards.length;
+        
+        // Ring configuration - full circle
+        const arcRadius = 280;
+        let currentRotation = 0;
+        let targetRotation = 0;
+        let isDragging = false;
+        let startX = 0;
+        let startRotation = 0;
+
+        // Create cards in a full circle
+        cards.forEach((card, index) => {
+            const cardEl = document.createElement('div');
+            cardEl.className = 'card';
+            
+            // Full circle: 360 degrees divided by card count
+            const angle = (360 / totalCards) * index - 90; // Start from top
+            const radian = (angle * Math.PI) / 180;
+            
+            const centerX = container.offsetWidth / 2 || window.innerWidth / 2;
+            const centerY = 250;
+            
+            const x = Math.cos(radian) * arcRadius;
+            const y = Math.sin(radian) * arcRadius;
+            
+            cardEl.style.left = `calc(50% + ${x}px - 60px)`;
+            cardEl.style.top = `calc(50% + ${y}px - 90px)`;
+            cardEl.style.transform = `rotate(${angle + 90}deg)`;
+            cardEl.dataset.angle = angle;
+            cardEl.dataset.index = index;
+            
+            cardEl.innerHTML = `
+                <span class="card-number">${card.number}</span>
+                <span class="card-corner top-right">◆</span>
+                <span class="card-symbol">${card.symbol}</span>
+                <span class="card-title">${card.title}</span>
+                <span class="card-corner bottom-left">◆</span>
+                <span class="card-corner bottom-right">◆</span>
+            `;
+            
+            cardEl.addEventListener('click', (e) => {
+                if (!isDragging) {
+                    window.location.href = `content.html#${card.section}`;
+                }
+            });
+            
+            cardRing.appendChild(cardEl);
+        });
+
+        // Update card positions and z-index based on rotation
+        function updateCards() {
+            const cardElements = cardRing.querySelectorAll('.card');
+            cardElements.forEach((cardEl, index) => {
+                const baseAngle = parseFloat(cardEl.dataset.angle);
+                const adjustedAngle = baseAngle + currentRotation;
+                const radian = (adjustedAngle * Math.PI) / 180;
+                
+                const x = Math.cos(radian) * arcRadius;
+                const y = Math.sin(radian) * arcRadius;
+                
+                cardEl.style.left = `calc(50% + ${x}px - 60px)`;
+                cardEl.style.top = `calc(50% + ${y}px - 90px)`;
+                cardEl.style.transform = `rotate(${adjustedAngle + 90}deg)`;
+                
+                // Z-index based on y position (cards at bottom are in front)
+                const zIndex = Math.round(y + arcRadius);
+                cardEl.style.zIndex = zIndex;
+                
+                // Slight opacity/scale for depth
+                const depthScale = 0.85 + (y + arcRadius) / (arcRadius * 2) * 0.15;
+                const depthOpacity = 0.6 + (y + arcRadius) / (arcRadius * 2) * 0.4;
+                cardEl.style.opacity = depthOpacity;
+            });
+        }
+
+        // Drag to rotate
+        container.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startRotation = currentRotation;
+            container.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - startX;
+            currentRotation = startRotation + deltaX * 0.3;
+            updateCards();
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            container.style.cursor = 'grab';
+        });
+
+        // Touch support
+        container.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            startRotation = currentRotation;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.touches[0].clientX - startX;
+            currentRotation = startRotation + deltaX * 0.3;
+            updateCards();
+        });
+
+        document.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        // Mouse wheel rotation
+        container.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            currentRotation += e.deltaY * 0.2;
+            updateCards();
+        });
+
+        // Initial update
+        updateCards();
+
+        // Auto-rotate slowly when not interacting
+        let autoRotate = true;
+        let autoRotateInterval;
+
+        function startAutoRotate() {
+            autoRotateInterval = setInterval(() => {
+                if (autoRotate && !isDragging) {
+                    currentRotation += 0.1;
+                    updateCards();
+                }
+            }, 30);
+        }
+
+        container.addEventListener('mouseenter', () => { autoRotate = false; });
+        container.addEventListener('mouseleave', () => { autoRotate = true; });
+        
+        startAutoRotate();
+
+        // Red Thread Animation
+        const canvas = document.getElementById('redThreadCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Thread nodes
+        class Node {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.originX = x;
+                this.originY = y;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Gentle pull back to origin
+                const dx = this.originX - this.x;
+                const dy = this.originY - this.y;
+                this.vx += dx * 0.001;
+                this.vy += dy * 0.001;
+
+                // Damping
+                this.vx *= 0.99;
+                this.vy *= 0.99;
+
+                // Boundaries
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(139, 35, 35, 0.8)';
+                ctx.fill();
+            }
+        }
+
+        // Create nodes
+        const nodes = [];
+        const nodeCount = 15;
+
+        for (let i = 0; i < nodeCount; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            nodes.push(new Node(x, y));
+        }
+
+        // Connection parameters
+        let connectionPhase = 0;
+
+        function drawThread(node1, node2, opacity) {
+            const gradient = ctx.createLinearGradient(node1.x, node1.y, node2.x, node2.y);
+            gradient.addColorStop(0, `rgba(139, 35, 35, ${opacity})`);
+            gradient.addColorStop(0.5, `rgba(180, 50, 50, ${opacity * 1.2})`);
+            gradient.addColorStop(1, `rgba(139, 35, 35, ${opacity})`);
+
+            ctx.beginPath();
+            ctx.moveTo(node1.x, node1.y);
+
+            // Create curved line
+            const midX = (node1.x + node2.x) / 2;
+            const midY = (node1.y + node2.y) / 2;
+            const offset = Math.sin(connectionPhase + node1.x * 0.01) * 30;
+
+            ctx.quadraticCurveTo(midX + offset, midY + offset, node2.x, node2.y);
+
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            connectionPhase += 0.02;
+
+            // Update and draw nodes
+            nodes.forEach(node => {
+                node.update();
+                node.draw();
+            });
+
+            // Draw connections with pulsing opacity
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const maxDistance = 400;
+
+                    if (distance < maxDistance) {
+                        // Pulsing connection
+                        const pulse = Math.sin(connectionPhase + i * 0.5 + j * 0.3) * 0.5 + 0.5;
+                        const baseOpacity = (1 - distance / maxDistance) * 0.4;
+                        const opacity = baseOpacity * (0.5 + pulse * 0.5);
+
+                        drawThread(nodes[i], nodes[j], opacity);
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
